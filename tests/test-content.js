@@ -3,11 +3,11 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 
 const html = fs.readFileSync('index.html', 'utf8');
-const script = html.match(/<script>([\\s\\S]*?)<\\/script>/i);
+const script = html.match(/<script>([\s\S]*?)<\/script>/i);
 assert.ok(script, 'index.html must contain the application script');
-new Function(script[1]); // Syntax check without executing browser-only code.
+new Function(script[1]);
 
-const bankMatch = script[1].match(/const bank=(\\{[\\s\\S]*?\\});\\nconst \\$=/);
+const bankMatch = script[1].match(/const bank=(\{[\s\S]*?\});\nconst \$=/);
 assert.ok(bankMatch, 'question bank must remain parseable as a standalone object');
 const bank = vm.runInNewContext('(' + bankMatch[1] + ')');
 
@@ -30,6 +30,6 @@ for (const term of ['上册', '下册']) {
   }
 }
 assert.equal(total, 21, 'expected 21 prototype questions until the content set is expanded');
-assert.match(html, /localStorage\\.setItem\\("kk-math-progress-v2"/, 'progress persistence must remain enabled');
-assert.match(html, /const firstSolve=!solved\\.has\\(item\\.key\\)/, 'first-solve guard must prevent duplicate rewards');
+assert.match(html, /localStorage\.setItem\("kk-math-progress-v2"/, 'progress persistence must remain enabled');
+assert.match(html, /const firstSolve=!solved\.has\(item\.key\)/, 'first-solve guard must prevent duplicate rewards');
 console.log('OK: application JavaScript syntax and 21 question records validated.');
