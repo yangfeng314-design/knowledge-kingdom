@@ -3,15 +3,20 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 
 const html = fs.readFileSync('index.html', 'utf8');
-const script = html.match(/<script>([\s\S]*?)<\/script>/i);
-assert.ok(script, 'index.html must contain the application script');
-new Function(script[1]);
+assert.match(html, /<script src="data\/math-grade2\.js"><\/script>/, 'page must load the extracted question bank');
+const appScript = html.match(/<script>([\s\S]*?)<\/script>/i);
+assert.ok(appScript, 'index.html must contain the application script');
+new Function(appScript[1]);
+assert.match(appScript[1], /const bank = window\.KK_MATH_BANK/, 'application must use the external question bank');
 
-const bankMatch = script[1].match(/const bank=(\{[\s\S]*?\});\nconst \$=/);
-assert.ok(bankMatch, 'question bank must remain parseable as a standalone object');
-const bank = vm.runInNewContext('(' + bankMatch[1] + ')');
+const dataScript = fs.readFileSync('data/math-grade2.js', 'utf8');
+const sandbox = { window: {} };
+vm.runInNewContext(dataScript, sandbox);
+const bank = sandbox.window.KK_MATH_BANK;
+const records = sandbox.window.KK_MATH_QUESTIONS;
 
 assert.deepEqual(Object.keys(bank).sort(), ['上册', '下册']);
+assert.equal(records.length, 21, 'expected 21 prototype question metadata records');
 let total = 0;
 const seenQuestions = new Set();
 const expectedPoints = { '1': 10, '2': 15, '3': 25, '4': 40 };
@@ -37,6 +42,18 @@ for (const term of ['上册', '下册']) {
   }
 }
 assert.equal(total, 21, 'expected 21 prototype questions until the content set is expanded');
-assert.match(html, /localStorage\.setItem\("kk-math-progress-v2"/, 'progress persistence must remain enabled');
-assert.match(html, /const firstSolve=!solved\.has\(item\.key\)/, 'first-solve guard must prevent duplicate rewards');
-console.log('OK: application JavaScript syntax and 21 question records validated.');
+const ids = new Set();
+for (const record of records) {
+  assert.ok(record.id && !ids.has(record.id), 'question IDs must be present and unique');
+  ids.add(record.id);
+  assert.equal(record.grade, 2);
+  assert.equal(record.subject, '数学');
+  assert.ok(['上册', '下册'].includes(record.term));
+  assert.ok(record.level >= 1 && record.level <= 4);
+  assert.equal(record.type, '选择题');
+  assert.ok(record.unit && record.knowledgePoint && record.variantDirection && record.reviewStatus, 'metadata fields must be explicit');
+  assert.match(record.reviewStatus, /待.*复核/, 'prototype questions must remain visibly marked for review');
+}
+assert.match(html, /localStorage\\.setItem\\("kk-math-progress-v2"/, 'progress persistence must remain enabled');
+assert.match(appScript[1], /const firstSolve=!solved\\.has\\(item\\.key\\)/, 'first-solve guard must prevent duplicate rewards');
+console.log('OK: application syntax, extracted data, metadata, 21 questions and reward rules validated.');
