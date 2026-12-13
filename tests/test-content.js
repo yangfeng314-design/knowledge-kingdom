@@ -54,6 +54,6 @@ for (const record of records) {
   assert.ok(record.unit && record.knowledgePoint && record.variantDirection && record.reviewStatus, 'metadata fields must be explicit');
   assert.match(record.reviewStatus, /待.*复核/, 'prototype questions must remain visibly marked for review');
 }
-assert.match(html, /localStorage\.setItem\\("kk-math-progress-v2"/, 'progress persistence must remain enabled');
-assert.match(appScript[1], /const firstSolve=!solved\.has\\(item\\.key\\)/, 'first-solve guard must prevent duplicate rewards');
+assert.match(html, /localStorage\.setItem\("kk-math-progress-v2"/, 'progress persistence must remain enabled');
+assert.match(appScript[1], /const firstSolve=!solved\.has\(item\.key\)/, 'first-solve guard must prevent duplicate rewards');
 console.log('OK: application syntax, extracted data, metadata, 21 questions and reward rules validated.');
