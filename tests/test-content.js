@@ -31,7 +31,7 @@ for (const term of ['上册', '下册']) {
       assert.equal(q.a.length, 4, term + '/' + level + '/' + index + ' must have four options');
       assert.ok(q.a.every(option => typeof option === 'string' && option.trim()), 'all options must be non-empty strings');
       assert.equal(new Set(q.a).size, q.a.length, term + '/' + level + '/' + index + ' contains duplicate options');
-      const normalizedQuestion = q.q.replace(/\\s+/g, ' ').trim();
+      const normalizedQuestion = q.q.replace(/\s+/g, ' ').trim();
       assert.ok(!seenQuestions.has(normalizedQuestion), 'duplicate question prompt: ' + normalizedQuestion);
       seenQuestions.add(normalizedQuestion);
       assert.ok(Number.isInteger(q.c) && q.c >= 0 && q.c < q.a.length, 'answer index out of range');
@@ -54,6 +54,6 @@ for (const record of records) {
   assert.ok(record.unit && record.knowledgePoint && record.variantDirection && record.reviewStatus, 'metadata fields must be explicit');
   assert.match(record.reviewStatus, /待.*复核/, 'prototype questions must remain visibly marked for review');
 }
-assert.match(html, /localStorage\\.setItem\\("kk-math-progress-v2"/, 'progress persistence must remain enabled');
-assert.match(appScript[1], /const firstSolve=!solved\\.has\\(item\\.key\\)/, 'first-solve guard must prevent duplicate rewards');
+assert.match(html, /localStorage\.setItem\\("kk-math-progress-v2"/, 'progress persistence must remain enabled');
+assert.match(appScript[1], /const firstSolve=!solved\.has\\(item\\.key\\)/, 'first-solve guard must prevent duplicate rewards');
 console.log('OK: application syntax, extracted data, metadata, 21 questions and reward rules validated.');
