@@ -16,7 +16,7 @@ const bank = sandbox.window.KK_MATH_BANK;
 const records = sandbox.window.KK_MATH_QUESTIONS;
 
 assert.deepEqual(Object.keys(bank).sort(), ['上册', '下册']);
-assert.equal(records.length, 21, 'expected 21 prototype question metadata records');
+assert.equal(records.length, 29, 'expected 29 prototype question metadata records');
 let total = 0;
 const seenQuestions = new Set();
 const expectedPoints = { '1': 10, '2': 15, '3': 25, '4': 40 };
@@ -41,7 +41,7 @@ for (const term of ['上册', '下册']) {
     }
   }
 }
-assert.equal(total, 21, 'expected 21 prototype questions until the content set is expanded');
+assert.equal(total, 29, 'expected 29 prototype questions in the current math demo bank');
 const ids = new Set();
 for (const record of records) {
   assert.ok(record.id && !ids.has(record.id), 'question IDs must be present and unique');
@@ -56,4 +56,4 @@ for (const record of records) {
 }
 assert.match(html, /localStorage\.setItem\("kk-math-progress-v2"/, 'progress persistence must remain enabled');
 assert.match(appScript[1], /const firstSolve=!solved\.has\(item\.key\)/, 'first-solve guard must prevent duplicate rewards');
-console.log('OK: application syntax, extracted data, metadata, 21 questions and reward rules validated.');
+console.log('OK: application syntax, extracted data, metadata, 29 questions and reward rules validated.');
