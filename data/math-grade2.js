@@ -420,11 +420,12 @@
     "subject": "数学",
     "term": "上册",
     "unit": "待按学校实际教材核验",
-    "knowledgePoint": "待核验",
+    "knowledgePoint": "两位数加法（进位）",
     "level": 1,
     "type": "选择题",
     "variantDirection": "围绕同一知识点更换数值或生活情境，保持年级适配",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "5个4相加，写成乘法算式是？",
@@ -443,11 +444,12 @@
     "subject": "数学",
     "term": "上册",
     "unit": "待按学校实际教材核验",
-    "knowledgePoint": "待核验",
+    "knowledgePoint": "相同加数与乘法意义",
     "level": 1,
     "type": "选择题",
     "variantDirection": "围绕同一知识点更换数值或生活情境，保持年级适配",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "下面哪道算式的结果最大？",
@@ -466,11 +468,12 @@
     "subject": "数学",
     "term": "上册",
     "unit": "待按学校实际教材核验",
-    "knowledgePoint": "待核验",
+    "knowledgePoint": "运算结果比较",
     "level": 1,
     "type": "选择题",
     "variantDirection": "围绕同一知识点更换数值或生活情境，保持年级适配",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "38 + 25 + 12，怎样计算更简便？",
@@ -489,11 +492,12 @@
     "subject": "数学",
     "term": "上册",
     "unit": "待按学校实际教材核验",
-    "knowledgePoint": "待核验",
+    "knowledgePoint": "连加与凑整",
     "level": 2,
     "type": "选择题",
     "variantDirection": "围绕同一知识点更换数值或生活情境，保持年级适配",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "一个乘数是7，另一个乘数是4，积是多少？",
@@ -512,11 +516,12 @@
     "subject": "数学",
     "term": "上册",
     "unit": "待按学校实际教材核验",
-    "knowledgePoint": "待核验",
+    "knowledgePoint": "表内乘法",
     "level": 2,
     "type": "选择题",
     "variantDirection": "围绕同一知识点更换数值或生活情境，保持年级适配",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "小明有46张贴纸，送出18张，又得到25张，现在有多少张？",
@@ -535,11 +540,12 @@
     "subject": "数学",
     "term": "上册",
     "unit": "待按学校实际教材核验",
-    "knowledgePoint": "待核验",
+    "knowledgePoint": "连续加减应用",
     "level": 2,
     "type": "选择题",
     "variantDirection": "围绕同一知识点更换数值或生活情境，保持年级适配",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "找规律：2，5，9，14，20，27，（ ）。",
@@ -558,11 +564,12 @@
     "subject": "数学",
     "term": "上册",
     "unit": "待按学校实际教材核验",
-    "knowledgePoint": "待核验",
+    "knowledgePoint": "递增数列规律",
     "level": 3,
     "type": "选择题",
     "variantDirection": "围绕同一知识点更换数值或生活情境，保持年级适配",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "用数字1、2、3组成没有重复数字的两位数，可以组成几个？",
@@ -581,11 +588,12 @@
     "subject": "数学",
     "term": "上册",
     "unit": "待按学校实际教材核验",
-    "knowledgePoint": "待核验",
+    "knowledgePoint": "两位数排列",
     "level": 3,
     "type": "选择题",
     "variantDirection": "围绕同一知识点更换数值或生活情境，保持年级适配",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "小兔每次跳3格，小猫每次跳4格，从0同时出发，第一次跳到同一个正数位置是几？",
@@ -604,11 +612,12 @@
     "subject": "数学",
     "term": "上册",
     "unit": "待按学校实际教材核验",
-    "knowledgePoint": "待核验",
+    "knowledgePoint": "倍数与共同位置（拓展思维）",
     "level": 3,
     "type": "选择题",
     "variantDirection": "围绕同一知识点更换数值或生活情境，保持年级适配",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "花坛摆了三排花。第一排5盆，第二排比第一排多3盆，第三排是第一排的2倍。一共有多少盆？",
@@ -627,11 +636,12 @@
     "subject": "数学",
     "term": "上册",
     "unit": "待按学校实际教材核验",
-    "knowledgePoint": "待核验",
+    "knowledgePoint": "倍数关系与加法综合",
     "level": 4,
     "type": "选择题",
     "variantDirection": "围绕同一知识点更换数值或生活情境，保持年级适配",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "糖果平均分给4个小朋友，每人6颗后还剩3颗。原来有多少颗？",
@@ -650,11 +660,12 @@
     "subject": "数学",
     "term": "上册",
     "unit": "待按学校实际教材核验",
-    "knowledgePoint": "待核验",
+    "knowledgePoint": "平均分与剩余数量综合",
     "level": 4,
     "type": "选择题",
     "variantDirection": "围绕同一知识点更换数值或生活情境，保持年级适配",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "3盒铅笔，每盒8支，一共有多少支？",
@@ -673,11 +684,12 @@
     "subject": "数学",
     "term": "下册",
     "unit": "待按学校实际教材核验",
-    "knowledgePoint": "待核验",
+    "knowledgePoint": "乘法应用",
     "level": 1,
     "type": "选择题",
     "variantDirection": "围绕同一知识点更换数值或生活情境，保持年级适配",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "45 - 18 = ？",
@@ -696,11 +708,12 @@
     "subject": "数学",
     "term": "下册",
     "unit": "待按学校实际教材核验",
-    "knowledgePoint": "待核验",
+    "knowledgePoint": "两位数减法（退位）",
     "level": 1,
     "type": "选择题",
     "variantDirection": "围绕同一知识点更换数值或生活情境，保持年级适配",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "钟面上，分针从12走到6，经过多少分钟？",
@@ -719,11 +732,12 @@
     "subject": "数学",
     "term": "下册",
     "unit": "待按学校实际教材核验",
-    "knowledgePoint": "待核验",
+    "knowledgePoint": "认识分钟与经过时间",
     "level": 1,
     "type": "选择题",
     "variantDirection": "围绕同一知识点更换数值或生活情境，保持年级适配",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "72厘米彩带剪去两段，每段18厘米，还剩多少厘米？",
@@ -742,11 +756,12 @@
     "subject": "数学",
     "term": "下册",
     "unit": "待按学校实际教材核验",
-    "knowledgePoint": "待核验",
+    "knowledgePoint": "长度与连续减法",
     "level": 2,
     "type": "选择题",
     "variantDirection": "围绕同一知识点更换数值或生活情境，保持年级适配",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "24个苹果平均放进6个盘子，每个盘子放几个？",
@@ -765,11 +780,12 @@
     "subject": "数学",
     "term": "下册",
     "unit": "待按学校实际教材核验",
-    "knowledgePoint": "待核验",
+    "knowledgePoint": "表内除法",
     "level": 2,
     "type": "选择题",
     "variantDirection": "围绕同一知识点更换数值或生活情境，保持年级适配",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "一个长方形有几条边、几个角？",
@@ -788,11 +804,12 @@
     "subject": "数学",
     "term": "下册",
     "unit": "待按学校实际教材核验",
-    "knowledgePoint": "待核验",
+    "knowledgePoint": "平面图形特征",
     "level": 2,
     "type": "选择题",
     "variantDirection": "围绕同一知识点更换数值或生活情境，保持年级适配",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "用数字2、4、6组成没有重复数字的两位数，可以组成多少个？",
@@ -811,11 +828,12 @@
     "subject": "数学",
     "term": "下册",
     "unit": "待按学校实际教材核验",
-    "knowledgePoint": "待核验",
+    "knowledgePoint": "两位数排列",
     "level": 3,
     "type": "选择题",
     "variantDirection": "围绕同一知识点更换数值或生活情境，保持年级适配",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "小华从家到学校要走8分钟，7:35出门，几点到学校？",
@@ -834,11 +852,12 @@
     "subject": "数学",
     "term": "下册",
     "unit": "待按学校实际教材核验",
-    "knowledgePoint": "待核验",
+    "knowledgePoint": "时间推算",
     "level": 3,
     "type": "选择题",
     "variantDirection": "围绕同一知识点更换数值或生活情境，保持年级适配",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "原来有4组同学，每组6人。后来又来了5人，接着有7人离开，现在有多少人？",
@@ -857,11 +876,12 @@
     "subject": "数学",
     "term": "下册",
     "unit": "待按学校实际教材核验",
-    "knowledgePoint": "待核验",
+    "knowledgePoint": "乘法与加减综合应用",
     "level": 4,
     "type": "选择题",
     "variantDirection": "围绕同一知识点更换数值或生活情境，保持年级适配",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "小明有36张卡片，小红比小明少8张。两人一共有多少张？",
@@ -880,11 +900,12 @@
     "subject": "数学",
     "term": "下册",
     "unit": "待按学校实际教材核验",
-    "knowledgePoint": "待核验",
+    "knowledgePoint": "相差关系应用",
     "level": 4,
     "type": "选择题",
     "variantDirection": "围绕同一知识点更换数值或生活情境，保持年级适配",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "47 + 26 = ？",
@@ -907,7 +928,8 @@
     "level": 1,
     "type": "选择题",
     "variantDirection": "围绕对应知识点变换数值或生活情境，后续需人工复核年级适配与答案",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "29 + 17 + 11，怎样计算更方便？",
@@ -930,7 +952,8 @@
     "level": 2,
     "type": "选择题",
     "variantDirection": "围绕对应知识点变换数值或生活情境，后续需人工复核年级适配与答案",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "找规律：3，6，10，15，21，（ ）。",
@@ -953,7 +976,8 @@
     "level": 3,
     "type": "选择题",
     "variantDirection": "围绕对应知识点变换数值或生活情境，后续需人工复核年级适配与答案",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "每盒有8支铅笔，买了4盒，又单独买了6支，后来送给同学9支，还剩多少支？",
@@ -976,7 +1000,8 @@
     "level": 4,
     "type": "选择题",
     "variantDirection": "围绕对应知识点变换数值或生活情境，后续需人工复核年级适配与答案",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "63 ÷ 7 = ？",
@@ -999,7 +1024,8 @@
     "level": 1,
     "type": "选择题",
     "variantDirection": "围绕对应知识点变换数值或生活情境，后续需人工复核年级适配与答案",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "一条彩带长2米35厘米，合多少厘米？",
@@ -1022,7 +1048,8 @@
     "level": 2,
     "type": "选择题",
     "variantDirection": "围绕对应知识点变换数值或生活情境，后续需人工复核年级适配与答案",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "用数字0、2、5组成没有重复数字的两位数，可以组成多少个？",
@@ -1045,7 +1072,8 @@
     "level": 3,
     "type": "选择题",
     "variantDirection": "围绕对应知识点变换数值或生活情境，后续需人工复核年级适配与答案",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   },
   {
     "q": "教室里原来有5张桌子，每张桌子旁坐4人。后来3人离开，又来了6人，现在有多少人？",
@@ -1068,7 +1096,8 @@
     "level": 4,
     "type": "选择题",
     "variantDirection": "围绕对应知识点变换数值或生活情境，后续需人工复核年级适配与答案",
-    "reviewStatus": "演示题-待教材与教师复核"
+    "reviewStatus": "演示题-待教材与教师复核",
+    "knowledgePointStatus": "暂拟标签-待教材核验"
   }
 ];
   window.KK_MATH_BANK = bank;
