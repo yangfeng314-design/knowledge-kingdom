@@ -15,7 +15,7 @@
   ];
   const share={1:10,2:15,3:25,4:40};
   for(const q of questions){
-    q.grade=2;q.subject="数学";q.unit="待按学校实际教材核验";q.p=share[q.level];
+    q.questionStyle=q.type;q.type="选择题";q.grade=2;q.subject="数学";q.unit="待按学校实际教材核验";q.p=share[q.level];
     q.variantDirection=q.variantDirection+"；后续需教师复核。";
     q.reviewStatus="演示题-待教材与教师复核";
     q.knowledgePointStatus="暂拟标签-待教材核验";
