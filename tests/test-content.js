@@ -57,7 +57,7 @@ for (const q of sandbox.window.KK_MATH_CONTEST_QUESTIONS) {
   assert.match(q.reviewStatus, /待.*复核/);
   assert.equal(q.knowledgePointStatus, '暂拟标签-待教材核验');
   assert.equal(q.p, expectedPoints[String(q.level)]);
-  assert.ok(['规律推理','路径计数','逻辑推理','条件推理','枚举计数','数感推理','逆向思考','逻辑排序'].includes(q.type));
+  assert.ok(['规律推理','路径计数','逻辑推理','条件推理','枚举计数','数感推理','逆向思考','逻辑排序'].includes(q.questionStyle));
 }
 for (const record of records) {
   assert.ok(
