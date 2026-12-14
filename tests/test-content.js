@@ -8,6 +8,11 @@ const appScript = html.match(/<script>([\s\S]*?)<\/script>/i);
 assert.ok(appScript, 'index.html must contain the application script');
 new Function(appScript[1]);
 assert.match(appScript[1], /const bank = window\.KK_MATH_BANK/, 'application must use the external question bank');
+assert.match(html, /id="topicPanel"/, 'the learner must be able to open a knowledge-point stage');
+assert.match(html, /data-topic="全部知识点"/, 'the topic panel must provide an all-topics entry');
+assert.match(appScript[1], /function renderTopics\(\)/, 'knowledge-point stage cards must be rendered from the current question bank');
+assert.match(appScript[1], /selectedTopic/, 'selected knowledge point must filter the active question list');
+assert.match(appScript[1], /questionRecords=window\.KK_MATH_QUESTIONS/, 'topic labels must use explicit question metadata');
 
 const dataScript = fs.readFileSync('data/math-grade2.js', 'utf8');
 const sandbox = { window: {} };
