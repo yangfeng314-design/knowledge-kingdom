@@ -48,6 +48,13 @@ for (const term of ['上册', '下册']) {
     assert.equal(bank[term][level].length, expectedDistribution[term][level], term + ' level ' + level + ' question count mismatch');
   }
 }
+assert.equal(records.length, total, 'metadata count must match the question bank');
+for (const record of records) {
+  assert.ok(
+    bank[record.term][String(record.level)].some(q => q.q === record.q),
+    'metadata must map to a question in the matching term and level: ' + record.id
+  );
+}
 const ids = new Set();
 for (const record of records) {
   assert.ok(record.id && !ids.has(record.id), 'question IDs must be present and unique');
