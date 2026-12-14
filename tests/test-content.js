@@ -42,6 +42,12 @@ for (const term of ['上册', '下册']) {
   }
 }
 assert.equal(total, 29, 'expected 29 prototype questions in the current math demo bank');
+const expectedDistribution = { '上册': { '1': 4, '2': 4, '3': 4, '4': 3 }, '下册': { '1': 4, '2': 4, '3': 3, '4': 3 } };
+for (const term of ['上册', '下册']) {
+  for (const level of ['1', '2', '3', '4']) {
+    assert.equal(bank[term][level].length, expectedDistribution[term][level], term + ' level ' + level + ' question count mismatch');
+  }
+}
 const ids = new Set();
 for (const record of records) {
   assert.ok(record.id && !ids.has(record.id), 'question IDs must be present and unique');
