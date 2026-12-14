@@ -71,4 +71,23 @@ for (const record of records) {
 }
 assert.match(html, /localStorage\.setItem\("kk-math-progress-v2"/, 'progress persistence must remain enabled');
 assert.match(appScript[1], /const firstSolve=!solved\.has\(item\.key\)/, 'first-solve guard must prevent duplicate rewards');
-console.log('OK: application syntax, extracted data, metadata, 29 questions and reward rules validated.');
+const curriculumScript = fs.readFileSync('data/math-grade2-curriculum.js', 'utf8');
+const curriculumSandbox = { window: {} };
+vm.runInNewContext(curriculumScript, curriculumSandbox);
+const curriculum = curriculumSandbox.window.KK_GRADE2_MATH_CURRICULUM;
+assert.ok(curriculum, 'grade 2 curriculum framework must be exported');
+assert.equal(curriculum.targetQuestionCount, 1200);
+assert.equal(curriculum.topics.length, 44, 'expected 44 provisional curriculum topics');
+assert.equal(curriculum.estimatedPlayableStages, 176, 'each topic should define four difficulty stages');
+const topicIds = new Set();
+for (const topic of curriculum.topics) {
+  assert.ok(topic.id && !topicIds.has(topic.id), 'curriculum topic IDs must be unique');
+  topicIds.add(topic.id);
+  assert.equal(topic.grade, 2);
+  assert.equal(topic.subject, '数学');
+  assert.ok(topic.name && topic.domain && topic.contestSkill);
+  assert.match(topic.textbookStatus, /待核验/, 'curriculum topics must not be presented as verified textbook units');
+  assert.match(topic.originality, /不复制原题/);
+  assert.deepEqual(Object.keys(topic.levels).sort(), ['1', '2', '3', '4']);
+}
+console.log('OK: application, demo bank, metadata, reward rules and 44-topic curriculum framework validated.');
