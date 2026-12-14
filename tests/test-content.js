@@ -14,11 +14,13 @@ const sandbox = { window: {} };
 vm.runInNewContext(dataScript, sandbox);
 const contestScript = fs.readFileSync('data/math-grade2-contest.js', 'utf8');
 vm.runInNewContext(contestScript, sandbox);
+const geometryScript = fs.readFileSync('data/math-grade2-geometry.js', 'utf8');
+vm.runInNewContext(geometryScript, sandbox);
 const bank = sandbox.window.KK_MATH_BANK;
 const records = sandbox.window.KK_MATH_QUESTIONS;
 
 assert.deepEqual(Object.keys(bank).sort(), ['上册', '下册']);
-assert.equal(records.length, 37, 'expected 37 prototype question metadata records including contest-style originals');
+assert.equal(records.length, 45, 'expected 45 prototype question metadata records including contest and geometry originals');
 let total = 0;
 const seenQuestions = new Set();
 const expectedPoints = { '1': 10, '2': 15, '3': 25, '4': 40 };
@@ -43,8 +45,8 @@ for (const term of ['上册', '下册']) {
     }
   }
 }
-assert.equal(total, 37, 'expected 37 prototype questions in the current math demo bank');
-const expectedDistribution = { '上册': { '1': 4, '2': 4, '3': 6, '4': 5 }, '下册': { '1': 4, '2': 4, '3': 5, '4': 5 } };
+assert.equal(total, 45, 'expected 45 prototype questions in the current math demo bank');
+const expectedDistribution = { '上册': { '1': 4, '2': 4, '3': 8, '4': 7 }, '下册': { '1': 4, '2': 4, '3': 7, '4': 7 } };
 for (const term of ['上册', '下册']) {
   for (const level of ['1', '2', '3', '4']) {
     assert.equal(bank[term][level].length, expectedDistribution[term][level], term + ' level ' + level + ' question count mismatch');
@@ -52,6 +54,14 @@ for (const term of ['上册', '下册']) {
 }
 assert.equal(records.length, total, 'metadata count must match the question bank');
 assert.equal(sandbox.window.KK_MATH_CONTEST_QUESTIONS.length, 8, 'expected eight new original contest-style questions');
+assert.equal(sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.length, 8, 'expected eight new original geometry and spatial questions');
+for (const q of sandbox.window.KK_MATH_GEOMETRY_QUESTIONS) {
+  assert.ok(q.id && q.q && q.h && q.e && q.variantDirection && q.originality);
+  assert.match(q.reviewStatus, /待.*复核/);
+  assert.equal(q.knowledgePointStatus, '暂拟标签-待教材核验');
+  assert.equal(q.p, expectedPoints[String(q.level)]);
+  assert.ok(['图形观察','图形规律','空间与图形','图形推理','空间想象','对称观察','图形枚举'].includes(q.questionStyle));
+}
 for (const q of sandbox.window.KK_MATH_CONTEST_QUESTIONS) {
   assert.ok(q.id && q.q && q.h && q.e && q.variantDirection && q.originality);
   assert.match(q.reviewStatus, /待.*复核/);
