@@ -114,10 +114,12 @@ const reset={addEventListener:(event,fn)=>{shapeHandlers.reset=fn;}};
 const shapeRoot={querySelectorAll:(selector)=>selector==='[data-piece]'?pieces:slots,querySelector:(selector)=>selector==='[data-puzzle-status]'?puzzleStatus:reset,addEventListener:(event,fn)=>{shapeHandlers.rootPointerUp=fn;}};
 interaction.KK_BIND_INTERACTION(shapeQuestion,shapeRoot);
 for(let i=0;i<3;i++){shapeHandlers['piece'+i+'click']();shapeHandlers['slot'+i+'click']();}
-assert.match(puzzleStatus.textContent,/拼好了/, 'placing pieces in L-shape order must complete the puzzle');
+assert.match(puzzleStatus.textContent,/拼好了/, 'placing identical pieces in any order must complete the L-shape puzzle');
 shapeHandlers.reset();
-
 assert.match(puzzleStatus.textContent,/0 \/ 3/, 'reset must clear all placed pieces');
+for(const [piece,slot] of [[2,0],[0,1],[1,2]]){shapeHandlers['piece'+piece+'click']();shapeHandlers['slot'+slot+'click']();}
+assert.match(puzzleStatus.textContent,/拼好了/, 'permuting identical piece identities must still complete the L-shape puzzle');
+shapeHandlers.reset();
 for(let i=0;i<3;i++){shapeHandlers['piece'+i+'pointerdown']();interactionSandbox.document.elementFromPoint=()=>({closest:()=>slots[i]});shapeHandlers.rootPointerUp({clientX:10,clientY:10});}
 assert.match(puzzleStatus.textContent,/拼好了/, 'pointer drag and drop must complete the L-shape puzzle');
 
