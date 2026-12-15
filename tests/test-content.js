@@ -87,7 +87,7 @@ for (const q of sandbox.window.KK_MATH_CONTEST_QUESTIONS) {
 }
 
 const interactionScript = fs.readFileSync('data/math-grade2-interactions.js', 'utf8');
-const interactionSandbox = { window: {} };
+const interactionSandbox = { window: {}, document: { elementFromPoint: () => null } };
 vm.runInNewContext(interactionScript, interactionSandbox);
 const interaction = interactionSandbox.window;
 const gridQuestion = sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.find(q => q.interactionType === 'grid-count');
@@ -108,15 +108,19 @@ assert.match(interaction.KK_INTERACTION_MARKUP(shapeQuestion), /data-piece="2"/,
 assert.match(interaction.KK_INTERACTION_MARKUP(shapeQuestion), /data-slot="2"/, 'L-shape puzzle must render target slots');
 const shapeHandlers={};
 const pieces=Array.from({length:3},(_,i)=>({attrs:{'data-piece':String(i)},style:{},addEventListener:(event,fn)=>{shapeHandlers['piece'+i+event]=fn;},getAttribute(k){return this.attrs[k];}}));
-const slots=Array.from({length:3},(_,i)=>({textContent:'＋',style:{},addEventListener:(event,fn)=>{shapeHandlers['slot'+i+event]=fn;}}));
+const slots=Array.from({length:3},(_,i)=>({attrs:{'data-slot':String(i)},textContent:'＋',style:{},addEventListener:(event,fn)=>{shapeHandlers['slot'+i+event]=fn;},getAttribute(k){return this.attrs[k];}}));
 const puzzleStatus={textContent:''};
 const reset={addEventListener:(event,fn)=>{shapeHandlers.reset=fn;}};
-const shapeRoot={querySelectorAll:(selector)=>selector==='[data-piece]'?pieces:slots,querySelector:(selector)=>selector==='[data-puzzle-status]'?puzzleStatus:reset};
+const shapeRoot={querySelectorAll:(selector)=>selector==='[data-piece]'?pieces:slots,querySelector:(selector)=>selector==='[data-puzzle-status]'?puzzleStatus:reset,addEventListener:(event,fn)=>{shapeHandlers.rootPointerUp=fn;}};
 interaction.KK_BIND_INTERACTION(shapeQuestion,shapeRoot);
 for(let i=0;i<3;i++){shapeHandlers['piece'+i+'click']();shapeHandlers['slot'+i+'click']();}
 assert.match(puzzleStatus.textContent,/拼好了/, 'placing pieces in L-shape order must complete the puzzle');
 shapeHandlers.reset();
+
 assert.match(puzzleStatus.textContent,/0 \/ 3/, 'reset must clear all placed pieces');
+for(let i=0;i<3;i++){shapeHandlers['piece'+i+'pointerdown']();interactionSandbox.document.elementFromPoint=()=>({closest:()=>slots[i]});shapeHandlers.rootPointerUp({clientX:10,clientY:10});}
+assert.match(puzzleStatus.textContent,/拼好了/, 'pointer drag and drop must complete the L-shape puzzle');
+
 const rotateHandlers={};
 const display={textContent:''},label={textContent:''};
 const rotateButton={addEventListener:(event,fn)=>{rotateHandlers.rotate=fn;}};
