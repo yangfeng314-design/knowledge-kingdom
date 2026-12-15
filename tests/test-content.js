@@ -16,9 +16,9 @@ assert.match(appScript[1], /questionRecords=window\.KK_MATH_QUESTIONS/, 'topic l
 assert.equal((appScript[1].match(/function items\(\)/g)||[]).length, 1, 'question-list function must be defined only once');
 assert.ok(appScript[1].includes('base.filter(x=>(recordFor(x.q)?.knowledgePoint||"未分类")===selectedTopic)'), 'selected knowledge point must filter questions after constructing the base list');
 assert.match(html, /id="visualArea"/, 'geometry questions must have a dedicated visual area');
-assert.match(html, /<script src="data\\/math-grade2-interactions\\.js"><\\/script>/, 'interactive geometry controls must be loaded before the application');
-assert.match(appScript[1], /KK_INTERACTION_MARKUP\\(q\\)/, 'question rendering must append interaction controls when metadata requests them');
-assert.match(appScript[1], /KK_BIND_INTERACTION\\(q,visual\\)/, 'question rendering must bind interactive controls');
+assert.ok(html.includes('<script src="data/math-grade2-interactions.js"></script>'), 'interactive geometry controls must be loaded before the application');
+assert.ok(appScript[1].includes('KK_INTERACTION_MARKUP(q)'), 'question rendering must append interaction controls when metadata requests them');
+assert.ok(appScript[1].includes('KK_BIND_INTERACTION(q,visual)'), 'question rendering must bind interactive controls');
 assert.match(appScript[1], /function visualMarkup\(q\)/, 'geometry questions must render a visual diagram when available');
 assert.ok(appScript[1].includes('aria-label="二行二列方格"'), 'geometry visual aids must include accessible SVG labels');
 
