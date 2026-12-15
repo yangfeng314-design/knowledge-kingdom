@@ -110,7 +110,8 @@ const rotateRoot={querySelector:(selector)=>selector==='[data-rotate-display]'?d
 interaction.KK_BIND_INTERACTION(rotateQuestion,rotateRoot);
 rotateHandlers.rotate();assert.equal(display.textContent,'→','clockwise rotation must move the arrow from up to right');
 rotateHandlers.reset();assert.equal(display.textContent,'↑','rotation reset must restore the initial direction');
-\nfor (const record of records) {
+
+for (const record of records) {
   assert.ok(
     bank[record.term][String(record.level)].some(q => q.q === record.q),
     'metadata must map to a question in the matching term and level: ' + record.id
