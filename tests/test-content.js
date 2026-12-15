@@ -12,7 +12,7 @@ assert.match(html, /id="topicPanel"/, 'the learner must be able to open a knowle
 assert.match(html, /id="gradeSelect"/, 'the interface must allow selecting grades one through five');
 assert.match(html, /id="termSelect"/, 'the interface must allow selecting upper or lower term');
 assert.match(html, /三至五年级及一年级会按课程进度逐步开放/, 'unavailable grades must show an explicit in-development state');
-assert.match(html, /二年级\+term/, 'selected grade and term must be reflected in the unavailable state');
+assert.match(html, /grade\+"年级"\+term/, 'selected grade and term must be reflected in the unavailable state');
 assert.match(html, /data-topic="全部知识点"/, 'the topic panel must provide an all-topics entry');
 assert.match(appScript[1], /function renderTopics\(\)/, 'knowledge-point stage cards must be rendered from the current question bank');
 assert.match(appScript[1], /selectedTopic/, 'selected knowledge point must filter the active question list');
