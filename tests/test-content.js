@@ -70,6 +70,7 @@ assert.equal(sandbox.window.KK_MATH_CONTEST_QUESTIONS.length, 8, 'expected eight
 assert.equal(sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.length, 8, 'expected eight new original geometry and spatial questions');
 assert.equal(sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.find(q => q.id === 'G2-MATH-U-L3-G001').interactionType, 'grid-count');
 assert.equal(sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.find(q => q.id === 'G2-MATH-L-L3-G001').interactionType, 'rotate-arrow');
+assert.equal(sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.find(q => q.id === 'G2-MATH-U-L4-G001').interactionType, 'shape-arrange');
 for (const q of sandbox.window.KK_MATH_GEOMETRY_QUESTIONS) {
   assert.ok(q.id && q.q && q.h && q.e && q.variantDirection && q.originality);
   assert.match(q.reviewStatus, /待.*复核/);
@@ -102,6 +103,20 @@ const gridRoot = {querySelectorAll:()=>cells,querySelector:(selector)=>selector=
 interaction.KK_BIND_INTERACTION(gridQuestion,gridRoot);
 handlers.cell0();handlers.cell1();handlers.whole();
 assert.match(status.textContent,/2 个小方格和 1 个大图形/, 'grid selection must update live interaction status');
+const shapeQuestion = sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.find(q => q.interactionType === 'shape-arrange');
+assert.match(interaction.KK_INTERACTION_MARKUP(shapeQuestion), /data-piece="2"/, 'L-shape puzzle must render three movable pieces');
+assert.match(interaction.KK_INTERACTION_MARKUP(shapeQuestion), /data-slot="2"/, 'L-shape puzzle must render target slots');
+const shapeHandlers={};
+const pieces=Array.from({length:3},(_,i)=>({attrs:{'data-piece':String(i)},style:{},addEventListener:(event,fn)=>{shapeHandlers['piece'+i+event]=fn;},getAttribute(k){return this.attrs[k];}}));
+const slots=Array.from({length:3},(_,i)=>({textContent:'＋',style:{},addEventListener:(event,fn)=>{shapeHandlers['slot'+i+event]=fn;}}));
+const puzzleStatus={textContent:''};
+const reset={addEventListener:(event,fn)=>{shapeHandlers.reset=fn;}};
+const shapeRoot={querySelectorAll:(selector)=>selector==='[data-piece]'?pieces:slots,querySelector:(selector)=>selector==='[data-puzzle-status]'?puzzleStatus:reset};
+interaction.KK_BIND_INTERACTION(shapeQuestion,shapeRoot);
+for(let i=0;i<3;i++){shapeHandlers['piece'+i+'click']();shapeHandlers['slot'+i+'click']();}
+assert.match(puzzleStatus.textContent,/拼好了/, 'placing pieces in L-shape order must complete the puzzle');
+shapeHandlers.reset();
+assert.match(puzzleStatus.textContent,/0 \/ 3/, 'reset must clear all placed pieces');
 const rotateHandlers={};
 const display={textContent:''},label={textContent:''};
 const rotateButton={addEventListener:(event,fn)=>{rotateHandlers.rotate=fn;}};
