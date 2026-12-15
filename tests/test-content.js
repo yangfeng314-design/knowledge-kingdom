@@ -9,6 +9,8 @@ assert.ok(appScript, 'index.html must contain the application script');
 new Function(appScript[1]);
 assert.match(appScript[1], /const bank = window\.KK_MATH_BANK/, 'application must use the external question bank');
 assert.match(html, /id="topicPanel"/, 'the learner must be able to open a knowledge-point stage');
+assert.match(html, /上册优先交付 · 下册预览/, 'the current release scope must clearly prioritize the upper term');
+assert.match(html, /二年级下册（预览）/, 'the lower term must be labeled as preview rather than complete delivery');
 assert.match(html, /data-topic="全部知识点"/, 'the topic panel must provide an all-topics entry');
 assert.match(appScript[1], /function renderTopics\(\)/, 'knowledge-point stage cards must be rendered from the current question bank');
 assert.match(appScript[1], /selectedTopic/, 'selected knowledge point must filter the active question list');
