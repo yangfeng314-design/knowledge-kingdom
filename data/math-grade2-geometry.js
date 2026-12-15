@@ -15,7 +15,8 @@
   ];
   const interactionById = {
     "G2-MATH-U-L3-G001": "grid-count",
-    "G2-MATH-L-L3-G001": "rotate-arrow"
+    "G2-MATH-L-L3-G001": "rotate-arrow",
+    "G2-MATH-U-L4-G001": "shape-arrange"
   };
   const share={1:10,2:15,3:25,4:40};
   for(const q of questions){
