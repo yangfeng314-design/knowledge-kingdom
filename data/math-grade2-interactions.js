@@ -16,9 +16,10 @@
     if(q.interactionType==="shape-arrange"){
       const pieces=[...root.querySelectorAll("[data-piece]")],slots=[...root.querySelectorAll("[data-slot]")];
       const placed=[null,null,null];let selected=null;const status=root.querySelector("[data-puzzle-status]");
-      const paint=()=>{slots.forEach((slot,i)=>{slot.textContent=placed[i]===null?"＋":String(placed[i]+1);});const count=placed.filter(x=>x!==null).length;status.textContent=count===3?(placed[0]===0&&placed[1]===1&&placed[2]===2?"🎉 拼好了！这是一个L形。":"已经放满啦！检查一下方块的位置是否正确。"):"已放入 "+count+" / 3 块";};
+      const paint=()=>{slots.forEach((slot,i)=>{slot.textContent=placed[i]===null?"＋":String(placed[i]+1);});const count=placed.filter(x=>x!==null).length;status.textContent=count===3?"🎉 拼好了！三个相同的小正方形已经组成L形。":"已放入 "+count+" / 3 块";};
+      const selectPiece=id=>{selected=id;status.textContent="已选中第 "+(id+1)+" 块，请选择目标位置。";};
       const place=(slotIndex,pieceIndex)=>{if(pieceIndex===null)return;const old=placed.indexOf(pieceIndex);if(old>=0)placed[old]=null;placed[slotIndex]=pieceIndex;selected=null;paint();};
-      pieces.forEach(piece=>{const id=Number(piece.getAttribute("data-piece"));piece.addEventListener("click",()=>{selected=id;});piece.addEventListener("pointerdown",()=>{selected=id;});});
+      pieces.forEach(piece=>{const id=Number(piece.getAttribute("data-piece"));piece.addEventListener("click",()=>selectPiece(id));piece.addEventListener("pointerdown",()=>selectPiece(id));});
       slots.forEach((slot,i)=>{slot.addEventListener("click",()=>place(i,selected));});
       root.addEventListener("pointerup",event=>{const hit=document.elementFromPoint(event.clientX,event.clientY);const slot=hit&&hit.closest?hit.closest("[data-slot]"):null;if(slot){const targetIndex=Number(slot.getAttribute("data-slot"));if(Number.isInteger(targetIndex))place(targetIndex,selected);}});
       root.querySelector("[data-puzzle-reset]").addEventListener("click",()=>{placed.fill(null);selected=null;paint();});paint();
