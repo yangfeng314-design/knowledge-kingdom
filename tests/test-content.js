@@ -16,6 +16,9 @@ assert.match(appScript[1], /questionRecords=window\.KK_MATH_QUESTIONS/, 'topic l
 assert.equal((appScript[1].match(/function items\(\)/g)||[]).length, 1, 'question-list function must be defined only once');
 assert.ok(appScript[1].includes('base.filter(x=>(recordFor(x.q)?.knowledgePoint||"未分类")===selectedTopic)'), 'selected knowledge point must filter questions after constructing the base list');
 assert.match(html, /id="visualArea"/, 'geometry questions must have a dedicated visual area');
+assert.match(html, /<script src="data\\/math-grade2-interactions\\.js"><\\/script>/, 'interactive geometry controls must be loaded before the application');
+assert.match(appScript[1], /KK_INTERACTION_MARKUP\\(q\\)/, 'question rendering must append interaction controls when metadata requests them');
+assert.match(appScript[1], /KK_BIND_INTERACTION\\(q,visual\\)/, 'question rendering must bind interactive controls');
 assert.match(appScript[1], /function visualMarkup\(q\)/, 'geometry questions must render a visual diagram when available');
 assert.ok(appScript[1].includes('aria-label="二行二列方格"'), 'geometry visual aids must include accessible SVG labels');
 
@@ -65,6 +68,8 @@ for (const term of ['上册', '下册']) {
 assert.equal(records.length, total, 'metadata count must match the question bank');
 assert.equal(sandbox.window.KK_MATH_CONTEST_QUESTIONS.length, 8, 'expected eight new original contest-style questions');
 assert.equal(sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.length, 8, 'expected eight new original geometry and spatial questions');
+assert.equal(sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.find(q => q.id === 'G2-MATH-U-L3-G001').interactionType, 'grid-count');
+assert.equal(sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.find(q => q.id === 'G2-MATH-L-L3-G001').interactionType, 'rotate-arrow');
 for (const q of sandbox.window.KK_MATH_GEOMETRY_QUESTIONS) {
   assert.ok(q.id && q.q && q.h && q.e && q.variantDirection && q.originality);
   assert.match(q.reviewStatus, /待.*复核/);
@@ -79,7 +84,33 @@ for (const q of sandbox.window.KK_MATH_CONTEST_QUESTIONS) {
   assert.equal(q.p, expectedPoints[String(q.level)]);
   assert.ok(['规律推理','路径计数','逻辑推理','条件推理','枚举计数','数感推理','逆向思考','逻辑排序'].includes(q.questionStyle));
 }
-for (const record of records) {
+
+const interactionScript = fs.readFileSync('data/math-grade2-interactions.js', 'utf8');
+const interactionSandbox = { window: {} };
+vm.runInNewContext(interactionScript, interactionSandbox);
+const interaction = interactionSandbox.window;
+const gridQuestion = sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.find(q => q.interactionType === 'grid-count');
+assert.match(interaction.KK_INTERACTION_MARKUP(gridQuestion), /data-cell="3"/, 'grid interaction must render four selectable cells');
+assert.match(interaction.KK_INTERACTION_MARKUP(gridQuestion), /data-whole="true"/, 'grid interaction must allow marking the whole square');
+const rotateQuestion = sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.find(q => q.interactionType === 'rotate-arrow');
+assert.match(interaction.KK_INTERACTION_MARKUP(rotateQuestion), /data-rotate-reset/, 'rotation interaction must provide reset');
+const handlers = {};
+const cells = Array.from({length:4}, (_,i) => ({attrs:{'data-cell':String(i)},style:{},textContent:'□',addEventListener:(event,fn)=>{handlers['cell'+i]=fn;},setAttribute(k,v){this.attrs[k]=v;},getAttribute(k){return this.attrs[k];}}));
+const whole = {attrs:{},textContent:'',addEventListener:(event,fn)=>{handlers.whole=fn;},setAttribute(k,v){this.attrs[k]=v;}};
+const status = {textContent:''};
+const gridRoot = {querySelectorAll:()=>cells,querySelector:(selector)=>selector==='[data-interaction-status]'?status:whole};
+interaction.KK_BIND_INTERACTION(gridQuestion,gridRoot);
+handlers.cell0();handlers.cell1();handlers.whole();
+assert.match(status.textContent,/2 个小方格和 1 个大图形/, 'grid selection must update live interaction status');
+const rotateHandlers={};
+const display={textContent:''},label={textContent:''};
+const rotateButton={addEventListener:(event,fn)=>{rotateHandlers.rotate=fn;}};
+const resetButton={addEventListener:(event,fn)=>{rotateHandlers.reset=fn;}};
+const rotateRoot={querySelector:(selector)=>selector==='[data-rotate-display]'?display:selector==='[data-rotate-label]'?label:selector==='[data-rotate]'?rotateButton:resetButton};
+interaction.KK_BIND_INTERACTION(rotateQuestion,rotateRoot);
+rotateHandlers.rotate();assert.equal(display.textContent,'→','clockwise rotation must move the arrow from up to right');
+rotateHandlers.reset();assert.equal(display.textContent,'↑','rotation reset must restore the initial direction');
+\nfor (const record of records) {
   assert.ok(
     bank[record.term][String(record.level)].some(q => q.q === record.q),
     'metadata must map to a question in the matching term and level: ' + record.id
