@@ -13,6 +13,11 @@ assert.match(html, /data-topic="全部知识点"/, 'the topic panel must provide
 assert.match(appScript[1], /function renderTopics\(\)/, 'knowledge-point stage cards must be rendered from the current question bank');
 assert.match(appScript[1], /selectedTopic/, 'selected knowledge point must filter the active question list');
 assert.match(appScript[1], /questionRecords=window\.KK_MATH_QUESTIONS/, 'topic labels must use explicit question metadata');
+assert.equal((appScript[1].match(/function items\\(\\)/g)||[]).length, 1, 'question-list function must be defined only once');
+assert.match(appScript[1], /base\\.filter\\(x=>\\(recordFor\\(x\\.q\\)/, 'selected knowledge point must filter questions after constructing the base list');
+assert.match(html, /id="visualArea"/, 'geometry questions must have a dedicated visual area');
+assert.match(appScript[1], /function visualMarkup\\(q\\)/, 'geometry questions must render a visual diagram when available');
+assert.match(appScript[1], /role="img" aria-label="二行二列方格"/, 'geometry visual aids must include accessible SVG labels');
 
 const dataScript = fs.readFileSync('data/math-grade2.js', 'utf8');
 const sandbox = { window: {} };
