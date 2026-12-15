@@ -71,21 +71,7 @@ for (const term of ['上册', '下册']) {
 }
 assert.equal(records.length, total, 'metadata count must match the question bank');
 assert.equal(sandbox.window.KK_MATH_CONTEST_QUESTIONS.length, 8, 'expected eight new original contest-style questions');
-const pathQuestion = sandbox.window.KK_MATH_CONTEST_QUESTIONS.find(q => q.id === 'G2-MATH-U-L3-C002');
-assert.ok(pathQuestion, 'upper-term path-count question must be present');
-assert.match(interaction.KK_INTERACTION_MARKUP(pathQuestion), /data-path-step="R"/, 'path exploration must provide right-step control');
-assert.match(interaction.KK_INTERACTION_MARKUP(pathQuestion), /data-path-step="U"/, 'path exploration must provide up-step control');
-const pathHandlers={};const pathCurrent={textContent:''},pathCount={textContent:''};
-const pathButtons=['R','U'].map(step=>({getAttribute:()=>step,addEventListener:(event,fn)=>{pathHandlers[step]=fn;}}));
-const pathReset={addEventListener:(event,fn)=>{pathHandlers.reset=fn;}};const pathClear={addEventListener:(event,fn)=>{pathHandlers.clear=fn;}};
-const pathRoot={querySelectorAll:()=>pathButtons,querySelector:(selector)=>selector==='[data-path-current]'?pathCurrent:selector==='[data-path-count]'?pathCount:selector==='[data-path-reset]'?pathReset:pathClear};
-interaction.KK_BIND_INTERACTION(pathQuestion,pathRoot);
-for(const step of ['R','R','U','U'])pathHandlers[step]();
-assert.match(pathCount.textContent,/已发现 1 \/ 6/, 'a valid two-right two-up route must be recorded');
-pathHandlers.reset();for(const step of ['U','U','R','R'])pathHandlers[step]();
-assert.match(pathCount.textContent,/已发现 2 \/ 6/, 'a different valid route must be counted only once');
-pathHandlers.reset();for(const step of ['R','R','R'])pathHandlers[step]();
-assert.match(pathCurrent.textContent,/超出目标方格/, 'the route builder must reject more than two steps in one direction');
+
 
 assert.equal(sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.length, 8, 'expected eight new original geometry and spatial questions');
 assert.equal(sandbox.window.KK_MATH_UPPER_ADDITIONS.length, 12, 'expected twelve supplemental upper-term questions');
@@ -116,6 +102,22 @@ const interactionScript = fs.readFileSync('data/math-grade2-interactions.js', 'u
 const interactionSandbox = { window: {}, document: { elementFromPoint: () => null } };
 vm.runInNewContext(interactionScript, interactionSandbox);
 const interaction = interactionSandbox.window;
+const pathQuestion = sandbox.window.KK_MATH_CONTEST_QUESTIONS.find(q => q.id === 'G2-MATH-U-L3-C002');
+assert.ok(pathQuestion, 'upper-term path-count question must be present');
+assert.match(interaction.KK_INTERACTION_MARKUP(pathQuestion), /data-path-step="R"/, 'path exploration must provide right-step control');
+assert.match(interaction.KK_INTERACTION_MARKUP(pathQuestion), /data-path-step="U"/, 'path exploration must provide up-step control');
+const pathHandlers={};const pathCurrent={textContent:''},pathCount={textContent:''};
+const pathButtons=['R','U'].map(step=>({getAttribute:()=>step,addEventListener:(event,fn)=>{pathHandlers[step]=fn;}}));
+const pathReset={addEventListener:(event,fn)=>{pathHandlers.reset=fn;}};const pathClear={addEventListener:(event,fn)=>{pathHandlers.clear=fn;}};
+const pathRoot={querySelectorAll:()=>pathButtons,querySelector:(selector)=>selector==='[data-path-current]'?pathCurrent:selector==='[data-path-count]'?pathCount:selector==='[data-path-reset]'?pathReset:pathClear};
+interaction.KK_BIND_INTERACTION(pathQuestion,pathRoot);
+for(const step of ['R','R','U','U'])pathHandlers[step]();
+assert.match(pathCount.textContent,/已发现 1 \/ 6/, 'a valid two-right two-up route must be recorded');
+pathHandlers.reset();for(const step of ['U','U','R','R'])pathHandlers[step]();
+assert.match(pathCount.textContent,/已发现 2 \/ 6/, 'a different valid route must be counted only once');
+pathHandlers.reset();for(const step of ['R','R','R'])pathHandlers[step]();
+assert.match(pathCurrent.textContent,/超出目标方格/, 'the route builder must reject more than two steps in one direction');
+
 const gridQuestion = sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.find(q => q.interactionType === 'grid-count');
 assert.match(interaction.KK_INTERACTION_MARKUP(gridQuestion), /data-cell="3"/, 'grid interaction must render four selectable cells');
 assert.match(interaction.KK_INTERACTION_MARKUP(gridQuestion), /data-whole="true"/, 'grid interaction must allow marking the whole square');
