@@ -31,11 +31,13 @@ const contestScript = fs.readFileSync('data/math-grade2-contest.js', 'utf8');
 vm.runInNewContext(contestScript, sandbox);
 const geometryScript = fs.readFileSync('data/math-grade2-geometry.js', 'utf8');
 vm.runInNewContext(geometryScript, sandbox);
+const additionsScript = fs.readFileSync('data/math-grade2-upper-additions.js', 'utf8');
+vm.runInNewContext(additionsScript, sandbox);
 const bank = sandbox.window.KK_MATH_BANK;
 const records = sandbox.window.KK_MATH_QUESTIONS;
 
 assert.deepEqual(Object.keys(bank).sort(), ['上册', '下册']);
-assert.equal(records.length, 45, 'expected 45 prototype question metadata records including contest and geometry originals');
+assert.equal(records.length, 57, 'expected 57 prototype and supplemental question metadata records');
 let total = 0;
 const seenQuestions = new Set();
 const expectedPoints = { '1': 10, '2': 15, '3': 25, '4': 40 };
@@ -60,8 +62,8 @@ for (const term of ['上册', '下册']) {
     }
   }
 }
-assert.equal(total, 45, 'expected 45 prototype questions in the current math demo bank');
-const expectedDistribution = { '上册': { '1': 4, '2': 4, '3': 8, '4': 7 }, '下册': { '1': 4, '2': 4, '3': 7, '4': 7 } };
+assert.equal(total, 57, 'expected 57 questions in the current prototype bank');
+const expectedDistribution = { '上册': { '1': 7, '2': 7, '3': 11, '4': 10 }, '下册': { '1': 4, '2': 4, '3': 7, '4': 7 } };
 for (const term of ['上册', '下册']) {
   for (const level of ['1', '2', '3', '4']) {
     assert.equal(bank[term][level].length, expectedDistribution[term][level], term + ' level ' + level + ' question count mismatch');
@@ -70,6 +72,12 @@ for (const term of ['上册', '下册']) {
 assert.equal(records.length, total, 'metadata count must match the question bank');
 assert.equal(sandbox.window.KK_MATH_CONTEST_QUESTIONS.length, 8, 'expected eight new original contest-style questions');
 assert.equal(sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.length, 8, 'expected eight new original geometry and spatial questions');
+assert.equal(sandbox.window.KK_MATH_UPPER_ADDITIONS.length, 12, 'expected twelve supplemental upper-term questions');
+for (const q of sandbox.window.KK_MATH_UPPER_ADDITIONS) {
+  assert.match(q.id, /^G2-MATH-U-L[1-4]-A00[1-3]$/);
+  assert.equal(q.term, '上册');
+  assert.ok(q.variantDirection && q.reviewStatus && q.knowledgePointStatus);
+}
 assert.equal(sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.find(q => q.id === 'G2-MATH-U-L3-G001').interactionType, 'grid-count');
 assert.equal(sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.find(q => q.id === 'G2-MATH-L-L3-G001').interactionType, 'rotate-arrow');
 assert.equal(sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.find(q => q.id === 'G2-MATH-U-L4-G001').interactionType, 'shape-arrange');
