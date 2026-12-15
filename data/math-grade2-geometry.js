@@ -13,8 +13,13 @@
     {id:"G2-MATH-L-L4-G001",term:"下册",level:4,knowledgePoint:"方格中长方形分类计数",type:"图形枚举",q:"一个2行2列的方格由4个相同小正方形组成。沿格线能数出多少个长方形（正方形也算长方形）？",a:["4个","5个","8个","9个"],c:3,h:"先数4个小格，再数横着或竖着由两个小格组成的长方形，最后数整个大图形。",e:"4个小正方形；横向相邻两个组成2个长方形，纵向相邻两个组成2个长方形；整个2×2大图形1个。共4+2+2+1=9个。",variantDirection:"改变方格行列数，按宽和高分类，避免重复或遗漏。"},
     {id:"G2-MATH-L-L4-G002",term:"下册",level:4,knowledgePoint:"方格图形有序计数",type:"图形枚举",q:"一个2行3列的方格由6个相同小正方形组成。沿格线一共能数出多少个正方形？",a:["6个","7个","8个","9个"],c:2,h:"先数6个边长为1格的小正方形，再找找有没有边长为2格的大正方形。",e:"有6个1×1小正方形；在2行3列方格中，可以组成2个2×2大正方形，共6+2=8个。",variantDirection:"改变方格行列数，分尺寸统计正方形数量。"}
   ];
+  const interactionById = {
+    "G2-MATH-U-L3-G001": "grid-count",
+    "G2-MATH-L-L3-G001": "rotate-arrow"
+  };
   const share={1:10,2:15,3:25,4:40};
   for(const q of questions){
+    q.interactionType=interactionById[q.id]||"visual-only";
     q.questionStyle=q.type;q.type="选择题";q.grade=2;q.subject="数学";q.unit="待按学校实际教材核验";q.p=share[q.level];
     q.variantDirection=q.variantDirection+"；后续需教师复核。";
     q.reviewStatus="演示题-待教材与教师复核";
