@@ -4,12 +4,12 @@
 
 ## 当前原型
 
-- 当前数学演示题数量：45道（上册23道、下册22道），四个难度层级均有题目
+- 当前数学演示题数量：57道（上册35道、下册22道；其中上册新增12道原创补充样题，仍待教材与教师复核），四个难度层级均有题目
 
 - 二年级数学：上册 / 下册切换
 - 四档关卡：课内基础、能力提升、思维挑战、王者挑战
 - 选择题交互、提示、解析、答题反馈\n- 图形题交互原型：2×2方格点选标记、箭头旋转、L形方块拼图（点击放置/指针拖放）与复位
-- 数学题库数据已从页面脚本中独立到 `data/math-grade2.js`，并通过 `data/math-grade2-contest.js`、`data/math-grade2-geometry.js` 扩展原创思维题；交互控件位于 `data/math-grade2-interactions.js`
+- 数学题库数据已从页面脚本中独立到 `data/math-grade2.js`，并通过 `data/math-grade2-contest.js`、`data/math-grade2-geometry.js` 和 `data/math-grade2-upper-additions.js` 扩展原创思维题；交互控件位于 `data/math-grade2-interactions.js`
 - 每道演示题附带唯一ID、年级、学科、册别、单元/暂拟知识点标签及核验状态、难度、题型、变式方向和审核状态
 - 积分与闯关进度
 - 响应式布局，适配桌面浏览器、平板和手机
