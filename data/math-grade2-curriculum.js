@@ -80,6 +80,7 @@
     version:"0.2.0", status:"课程规划骨架-已加入新版教材单元索引，逐课映射待核验",
     textbookEdition:"根据2022年版课程标准修订的五四学制沪教版二年级上册（学校实际用书以实物为准）",
     textbookSource:"https://www.jiaocaixiazai.com/book/ba55763b-2dc0-b05b-fb65-898bcfe44590.html",
+    officialTeachingMaterialsSource:"https://edu.sh.gov.cn/cmsres/2d/2dc160ca4658483e8eaaf76e8f945637/28a7fabd94b936378d6dd4c271c12ad8.pdf",
     textbookUnits,
     targetQuestionCount:1200, targetByTerm:{"上册":600,"下册":600},
     targetLevelShare:{"1":0.50,"2":0.25,"3":0.20,"4":0.05},
