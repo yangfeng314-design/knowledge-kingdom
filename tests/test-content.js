@@ -80,7 +80,8 @@ assert.equal(sandbox.window.KK_MATH_UPPER_ADDITIONS.length, 12, 'expected twelve
 for (const q of sandbox.window.KK_MATH_UPPER_ADDITIONS) {
   assert.match(q.id, /^G2-MATH-U-L[1-4]-A00[1-3]$/);
   assert.ok(sandbox.window.KK_MATH_QUESTIONS.some(record => record.id === q.id && record.term === '上册'), 'supplemental question metadata must map to the upper term');
-  assert.ok(q.variantDirection && q.reviewStatus && q.knowledgePointStatus);
+  const record = sandbox.window.KK_MATH_QUESTIONS.find(item => item.id === q.id);
+  assert.ok(record && record.variantDirection && record.reviewStatus && record.knowledgePointStatus, 'supplemental question metadata must be complete');
 }
 assert.equal(sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.find(q => q.id === 'G2-MATH-U-L3-G001').interactionType, 'grid-count');
 assert.equal(sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.find(q => q.id === 'G2-MATH-L-L3-G001').interactionType, 'rotate-arrow');
