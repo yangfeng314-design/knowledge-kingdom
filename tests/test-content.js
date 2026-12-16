@@ -37,11 +37,13 @@ const additionsScript = fs.readFileSync('data/math-grade2-upper-additions.js', '
 vm.runInNewContext(additionsScript, sandbox);
 const unitQuestionsScript = fs.readFileSync('data/math-grade2-upper-units.js', 'utf8');
 vm.runInNewContext(unitQuestionsScript, sandbox);
+const multiplicationScript = fs.readFileSync('data/math-grade2-upper-multiplication.js', 'utf8');
+vm.runInNewContext(multiplicationScript, sandbox);
 const bank = sandbox.window.KK_MATH_BANK;
 const records = sandbox.window.KK_MATH_QUESTIONS;
 
 assert.deepEqual(Object.keys(bank).sort(), ['上册', '下册']);
-assert.equal(records.length, 73, 'expected 73 prototype and supplemental question metadata records');
+assert.equal(records.length, 85, 'expected 85 prototype and supplemental question metadata records');
 let total = 0;
 const seenQuestions = new Set();
 const expectedPoints = { '1': 10, '2': 15, '3': 25, '4': 40 };
@@ -66,8 +68,8 @@ for (const term of ['上册', '下册']) {
     }
   }
 }
-assert.equal(total, 73, 'expected 73 questions in the current prototype bank');
-const expectedDistribution = { '上册': { '1': 14, '2': 14, '3': 18, '4': 17 }, '下册': { '1': 4, '2': 4, '3': 7, '4': 7 } };
+assert.equal(total, 85, 'expected 85 questions in the current prototype bank');
+const expectedDistribution = { '上册': { '1': 17, '2': 17, '3': 21, '4': 20 }, '下册': { '1': 4, '2': 4, '3': 7, '4': 7 } };
 for (const term of ['上册', '下册']) {
   for (const level of ['1', '2', '3', '4']) {
     assert.equal(bank[term][level].length, expectedDistribution[term][level], term + ' level ' + level + ' question count mismatch');
@@ -84,6 +86,17 @@ assert.match(equalSumQuestion.e, /每组应为5/);
 assert.equal(sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.length, 8, 'expected eight new original geometry and spatial questions');
 assert.equal(sandbox.window.KK_MATH_UPPER_ADDITIONS.length, 12, 'expected twelve supplemental upper-term questions');
 assert.equal(sandbox.window.KK_MATH_UPPER_UNIT_QUESTIONS.length, 16, 'expected sixteen textbook-aligned upper-term unit questions');
+assert.equal(sandbox.window.KK_MATH_UPPER_MULTIPLICATION_QUESTIONS.length, 12, 'expected twelve original multiplication-unit questions');
+const multiplicationIds = new Set();
+for (const q of sandbox.window.KK_MATH_UPPER_MULTIPLICATION_QUESTIONS) {
+  assert.match(q.id, /^G2-MATH-U-L[1-4]-D00[1-3]$/);
+  assert.ok(!multiplicationIds.has(q.id), 'multiplication question IDs must be unique');
+  multiplicationIds.add(q.id);
+  assert.equal(q.unit, '表内乘法');
+  assert.ok(q.q && q.h && q.e && q.v);
+  const record = records.find(item => item.id === q.id && item.term === '上册');
+  assert.ok(record && record.unit === q.unit && record.variantDirection && record.reviewStatus && record.knowledgePointStatus);
+}
 const unitQuestionIds = new Set();
 for (const q of sandbox.window.KK_MATH_UPPER_UNIT_QUESTIONS) {
   assert.match(q.id, /^G2-MATH-U-L[1-4]-B00[1-4]$/);
@@ -232,4 +245,4 @@ for (const topic of curriculum.topics) {
   assert.match(topic.originality, /不复制原题/);
   assert.deepEqual(Object.keys(topic.levels).sort(), ['1', '2', '3', '4']);
 }
-console.log('OK: application, demo bank, metadata, reward rules and 44-topic curriculum framework validated.');
+console.log('OK: application, demo bank, metadata, reward rules and 51-topic curriculum framework validated.');
