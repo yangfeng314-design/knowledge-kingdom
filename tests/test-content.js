@@ -73,6 +73,10 @@ for (const term of ['上册', '下册']) {
 }
 assert.equal(records.length, total, 'metadata count must match the question bank');
 assert.equal(sandbox.window.KK_MATH_CONTEST_QUESTIONS.length, 8, 'expected eight new original contest-style questions');
+const equalSumQuestion = sandbox.window.KK_MATH_CONTEST_QUESTIONS.find(q => q.id === 'G2-MATH-L-L3-C002');
+assert.ok(equalSumQuestion, 'equal-sum grouping question must be present');
+assert.equal(equalSumQuestion.a[3], '1和4；2和2', 'the distractor must not duplicate a valid grouping with reversed pair order');
+assert.match(equalSumQuestion.e, /每组应为5/);
 
 
 assert.equal(sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.length, 8, 'expected eight new original geometry and spatial questions');
