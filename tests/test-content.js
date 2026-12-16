@@ -67,7 +67,7 @@ for (const term of ['上册', '下册']) {
   }
 }
 assert.equal(total, 73, 'expected 73 questions in the current prototype bank');
-const expectedDistribution = { '上册': { '1': 11, '2': 11, '3': 15, '4': 14 }, '下册': { '1': 4, '2': 4, '3': 7, '4': 7 } };
+const expectedDistribution = { '上册': { '1': 14, '2': 14, '3': 18, '4': 17 }, '下册': { '1': 4, '2': 4, '3': 7, '4': 7 } };
 for (const term of ['上册', '下册']) {
   for (const level of ['1', '2', '3', '4']) {
     assert.equal(bank[term][level].length, expectedDistribution[term][level], term + ' level ' + level + ' question count mismatch');
