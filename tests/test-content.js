@@ -207,7 +207,7 @@ for (const unit of curriculum.textbookUnits) {
   assert.ok(unit.candidateTopicIds.length > 0);
   for (const topicId of unit.candidateTopicIds) assert.ok(curriculum.topics.some(topic => topic.id === topicId), 'textbook unit must reference an existing candidate topic: ' + topicId);
 }
-for (const id of ['G2-U-19','G2-U-20','G2-U-21','G2-U-22','G2-U-23','G2-U-24','G2-U-25']) assert.ok(topicIds.has(id), 'revised textbook topic must be included: ' + id);
+for (const id of ['G2-U-19','G2-U-20','G2-U-21','G2-U-22','G2-U-23','G2-U-24','G2-U-25']) assert.ok(curriculum.topics.some(topic => topic.id === id), 'revised textbook topic must be included: ' + id);
 const topicIds = new Set();
 for (const topic of curriculum.topics) {
   assert.ok(topic.id && !topicIds.has(topic.id), 'curriculum topic IDs must be unique');
