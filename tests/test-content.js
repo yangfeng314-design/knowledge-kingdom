@@ -195,8 +195,19 @@ vm.runInNewContext(curriculumScript, curriculumSandbox);
 const curriculum = curriculumSandbox.window.KK_GRADE2_MATH_CURRICULUM;
 assert.ok(curriculum, 'grade 2 curriculum framework must be exported');
 assert.equal(curriculum.targetQuestionCount, 1200);
-assert.equal(curriculum.topics.length, 44, 'expected 44 provisional curriculum topics');
-assert.equal(curriculum.estimatedPlayableStages, 176, 'each topic should define four difficulty stages');
+assert.equal(curriculum.topics.length, 51, 'expected 51 provisional curriculum topics including revised textbook topics');
+assert.equal(curriculum.estimatedPlayableStages, 204, 'each topic should define four difficulty stages');
+assert.equal(curriculum.version, '0.2.0');
+assert.equal(curriculum.textbookUnits.length, 6, 'the upper-term textbook index must contain six core units');
+const textbookUnitIds = new Set(curriculum.textbookUnits.map(unit => unit.id));
+assert.equal(textbookUnitIds.size, 6, 'textbook unit IDs must be unique');
+for (const unit of curriculum.textbookUnits) {
+  assert.equal(unit.term, '上册');
+  assert.ok(unit.name && unit.pages && unit.focus);
+  assert.ok(unit.candidateTopicIds.length > 0);
+  for (const topicId of unit.candidateTopicIds) assert.ok(curriculum.topics.some(topic => topic.id === topicId), 'textbook unit must reference an existing candidate topic: ' + topicId);
+}
+for (const id of ['G2-U-19','G2-U-20','G2-U-21','G2-U-22','G2-U-23','G2-U-24','G2-U-25']) assert.ok(topicIds.has(id), 'revised textbook topic must be included: ' + id);
 const topicIds = new Set();
 for (const topic of curriculum.topics) {
   assert.ok(topic.id && !topicIds.has(topic.id), 'curriculum topic IDs must be unique');
