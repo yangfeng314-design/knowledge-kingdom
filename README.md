@@ -19,7 +19,7 @@
 
 ## 本地运行
 
-直接用浏览器打开 `index.html`。也可启用 GitHub Pages，将部署源设为 `main` 分支根目录。
+直接用浏览器打开 `index.html`。仓库已加入 GitHub Pages 自动部署工作流：在 GitHub 仓库 Settings → Pages → Build and deployment 中，将 Source 设为 GitHub Actions；之后每次推送 main 分支都会自动部署，完成后可通过 `https://yangfeng314-design.github.io/knowledge-kingdom/` 访问。首次启用需由仓库管理员完成该设置，部署成功前该网址不可视为已上线。
 
 ## 当前边界
 
