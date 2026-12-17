@@ -217,7 +217,7 @@ for (const record of records) {
   assert.ok(record.level >= 1 && record.level <= 4);
   assert.equal(record.type, '选择题');
   assert.ok(record.unit && record.knowledgePoint && record.variantDirection && record.reviewStatus && record.knowledgePointStatus, 'metadata fields must be explicit');
-  assert.equal(record.knowledgePointStatus, '暂拟标签-待教材核验');
+  assert.match(record.knowledgePointStatus, /待.*核验/, 'provisional topic mappings must remain marked for textbook verification');
   assert.notEqual(record.knowledgePoint, '待核验', 'each demo question should have a provisional topic label');
   assert.match(record.reviewStatus, /待.*复核/, 'prototype questions must remain visibly marked for review');
 }
