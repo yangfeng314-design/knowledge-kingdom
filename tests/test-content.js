@@ -3,6 +3,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 
 const html = fs.readFileSync('index.html', 'utf8');
+const readme = fs.readFileSync('README.md', 'utf8');
 assert.match(html, /<script src="data\/math-grade2\.js"><\/script>/, 'page must load the extracted question bank');
 const appScript = html.match(/<script>([\s\S]*?)<\/script>/i);
 assert.ok(appScript, 'index.html must contain the application script');
@@ -73,6 +74,9 @@ for (const term of ['上册', '下册']) {
   }
 }
 assert.equal(total, 109, 'expected 109 questions in the current prototype bank');
+assert.equal(bank['上册']['1'].length + bank['上册']['2'].length + bank['上册']['3'].length + bank['上册']['4'].length, 87, 'upper-term demo bank count must remain accurate');
+assert.match(readme, /109道.*上册87道、下册22道/, 'README demo-bank counts must match the validated question bank');
+assert.match(readme, /第一阶段优先交付二年级数学上册/, 'README must reflect the upper-term-first delivery scope');
 const expectedDistribution = { '上册': { '1': 20, '2': 20, '3': 24, '4': 23 }, '下册': { '1': 4, '2': 4, '3': 7, '4': 7 } };
 for (const term of ['上册', '下册']) {
   for (const level of ['1', '2', '3', '4']) {
