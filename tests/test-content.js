@@ -41,11 +41,13 @@ const multiplicationScript = fs.readFileSync('data/math-grade2-upper-multiplicat
 vm.runInNewContext(multiplicationScript, sandbox);
 const directionsScript = fs.readFileSync('data/math-grade2-upper-directions.js', 'utf8');
 vm.runInNewContext(directionsScript, sandbox);
+const classificationScript = fs.readFileSync('data/math-grade2-upper-classification.js', 'utf8');
+vm.runInNewContext(classificationScript, sandbox);
 const bank = sandbox.window.KK_MATH_BANK;
 const records = sandbox.window.KK_MATH_QUESTIONS;
 
 assert.deepEqual(Object.keys(bank).sort(), ['上册', '下册']);
-assert.equal(records.length, 97, 'expected 97 prototype and supplemental question metadata records');
+assert.equal(records.length, 109, 'expected 109 prototype and supplemental question metadata records');
 let total = 0;
 const seenQuestions = new Set();
 const expectedPoints = { '1': 10, '2': 15, '3': 25, '4': 40 };
@@ -70,14 +72,19 @@ for (const term of ['上册', '下册']) {
     }
   }
 }
-assert.equal(total, 97, 'expected 97 questions in the current prototype bank');
-const expectedDistribution = { '上册': { '1': 17, '2': 17, '3': 21, '4': 20 }, '下册': { '1': 4, '2': 4, '3': 7, '4': 7 } };
+assert.equal(total, 109, 'expected 109 questions in the current prototype bank');
+const expectedDistribution = { '上册': { '1': 20, '2': 20, '3': 24, '4': 23 }, '下册': { '1': 4, '2': 4, '3': 7, '4': 7 } };
 for (const term of ['上册', '下册']) {
   for (const level of ['1', '2', '3', '4']) {
     assert.equal(bank[term][level].length, expectedDistribution[term][level], term + ' level ' + level + ' question count mismatch');
   }
 }
 assert.equal(records.length, total, 'metadata count must match the question bank');
+assert.equal(sandbox.window.KK_MATH_UPPER_CLASSIFICATION_QUESTIONS.length, 12, 'expected twelve original upper-term classification questions');
+assert.equal(sandbox.window.KK_MATH_UPPER_CLASSIFICATION_QUESTIONS.filter(q => q.level === 1).length, 3);
+assert.equal(sandbox.window.KK_MATH_UPPER_CLASSIFICATION_QUESTIONS.filter(q => q.level === 2).length, 3);
+assert.equal(sandbox.window.KK_MATH_UPPER_CLASSIFICATION_QUESTIONS.filter(q => q.level === 3).length, 3);
+assert.equal(sandbox.window.KK_MATH_UPPER_CLASSIFICATION_QUESTIONS.filter(q => q.level === 4).length, 3);
 assert.equal(sandbox.window.KK_MATH_CONTEST_QUESTIONS.length, 8, 'expected eight new original contest-style questions');
 const equalSumQuestion = sandbox.window.KK_MATH_CONTEST_QUESTIONS.find(q => q.id === 'G2-MATH-L-L3-C002');
 assert.ok(equalSumQuestion, 'equal-sum grouping question must be present');
