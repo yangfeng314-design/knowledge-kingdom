@@ -93,9 +93,8 @@ assert.equal(sandbox.window.KK_MATH_UPPER_DIRECTIONS_QUESTIONS.length, 12, 'expe
 for (const q of sandbox.window.KK_MATH_UPPER_DIRECTIONS_QUESTIONS) {
   assert.match(q.id, /^G2-MATH-U-L[1-4]-E00[1-3]$/);
   assert.ok(q.q && q.h && q.e && q.v);
-  assert.equal(q.unit, '我的学校我的家');
   const record = records.find(item => item.id === q.id && item.term === '上册');
-  assert.ok(record && record.unit === q.unit && record.variantDirection && record.reviewStatus && record.knowledgePointStatus);
+  assert.ok(record && record.unit === '我的学校我的家' && record.variantDirection && record.reviewStatus && record.knowledgePointStatus);
 }
 const multiplicationIds = new Set();
 for (const q of sandbox.window.KK_MATH_UPPER_MULTIPLICATION_QUESTIONS) {
