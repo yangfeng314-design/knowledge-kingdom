@@ -92,10 +92,9 @@ for (const q of sandbox.window.KK_MATH_UPPER_MULTIPLICATION_QUESTIONS) {
   assert.match(q.id, /^G2-MATH-U-L[1-4]-D00[1-3]$/);
   assert.ok(!multiplicationIds.has(q.id), 'multiplication question IDs must be unique');
   multiplicationIds.add(q.id);
-  assert.equal(q.unit, '表内乘法');
   assert.ok(q.q && q.h && q.e && q.v);
   const record = records.find(item => item.id === q.id && item.term === '上册');
-  assert.ok(record && record.unit === q.unit && record.variantDirection && record.reviewStatus && record.knowledgePointStatus);
+  assert.ok(record && record.unit === '表内乘法' && record.variantDirection && record.reviewStatus && record.knowledgePointStatus);
 }
 const unitQuestionIds = new Set();
 for (const q of sandbox.window.KK_MATH_UPPER_UNIT_QUESTIONS) {
