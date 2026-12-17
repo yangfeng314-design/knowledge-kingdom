@@ -39,11 +39,13 @@ const unitQuestionsScript = fs.readFileSync('data/math-grade2-upper-units.js', '
 vm.runInNewContext(unitQuestionsScript, sandbox);
 const multiplicationScript = fs.readFileSync('data/math-grade2-upper-multiplication.js', 'utf8');
 vm.runInNewContext(multiplicationScript, sandbox);
+const directionsScript = fs.readFileSync('data/math-grade2-upper-directions.js', 'utf8');
+vm.runInNewContext(directionsScript, sandbox);
 const bank = sandbox.window.KK_MATH_BANK;
 const records = sandbox.window.KK_MATH_QUESTIONS;
 
 assert.deepEqual(Object.keys(bank).sort(), ['上册', '下册']);
-assert.equal(records.length, 85, 'expected 85 prototype and supplemental question metadata records');
+assert.equal(records.length, 97, 'expected 97 prototype and supplemental question metadata records');
 let total = 0;
 const seenQuestions = new Set();
 const expectedPoints = { '1': 10, '2': 15, '3': 25, '4': 40 };
@@ -68,8 +70,8 @@ for (const term of ['上册', '下册']) {
     }
   }
 }
-assert.equal(total, 85, 'expected 85 questions in the current prototype bank');
-const expectedDistribution = { '上册': { '1': 14, '2': 14, '3': 18, '4': 17 }, '下册': { '1': 4, '2': 4, '3': 7, '4': 7 } };
+assert.equal(total, 97, 'expected 97 questions in the current prototype bank');
+const expectedDistribution = { '上册': { '1': 20, '2': 20, '3': 24, '4': 23 }, '下册': { '1': 4, '2': 4, '3': 7, '4': 7 } };
 for (const term of ['上册', '下册']) {
   for (const level of ['1', '2', '3', '4']) {
     assert.equal(bank[term][level].length, expectedDistribution[term][level], term + ' level ' + level + ' question count mismatch');
@@ -87,6 +89,14 @@ assert.equal(sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.length, 8, 'expected eigh
 assert.equal(sandbox.window.KK_MATH_UPPER_ADDITIONS.length, 12, 'expected twelve supplemental upper-term questions');
 assert.equal(sandbox.window.KK_MATH_UPPER_UNIT_QUESTIONS.length, 16, 'expected sixteen textbook-aligned upper-term unit questions');
 assert.equal(sandbox.window.KK_MATH_UPPER_MULTIPLICATION_QUESTIONS.length, 12, 'expected twelve original multiplication-unit questions');
+assert.equal(sandbox.window.KK_MATH_UPPER_DIRECTIONS_QUESTIONS.length, 12, 'expected twelve original directions and position questions');
+for (const q of sandbox.window.KK_MATH_UPPER_DIRECTIONS_QUESTIONS) {
+  assert.match(q.id, /^G2-MATH-U-L[1-4]-E00[1-3]$/);
+  assert.ok(q.q && q.h && q.e && q.v);
+  assert.equal(q.unit, '我的学校我的家');
+  const record = records.find(item => item.id === q.id && item.term === '上册');
+  assert.ok(record && record.unit === q.unit && record.variantDirection && record.reviewStatus && record.knowledgePointStatus);
+}
 const multiplicationIds = new Set();
 for (const q of sandbox.window.KK_MATH_UPPER_MULTIPLICATION_QUESTIONS) {
   assert.match(q.id, /^G2-MATH-U-L[1-4]-D00[1-3]$/);
