@@ -105,6 +105,10 @@ assert.match(equalSumQuestion.e, /每组应为5/);
 assert.equal(sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.length, 8, 'expected eight new original geometry and spatial questions');
 assert.equal(sandbox.window.KK_MATH_UPPER_ADDITIONS.length, 12, 'expected twelve supplemental upper-term questions');
 assert.equal(sandbox.window.KK_MATH_UPPER_UNIT_QUESTIONS.length, 16, 'expected sixteen textbook-aligned upper-term unit questions');
+const changeQuestion = sandbox.window.KK_MATH_UPPER_UNIT_QUESTIONS.find(q => q.id === 'G2-MATH-U-L4-B004');
+assert.ok(changeQuestion, 'shopping change question must be present');
+assert.equal(changeQuestion.a[changeQuestion.c], '1元', 'shopping change answer must match its worked explanation');
+assert.match(changeQuestion.e, /10-9=1元/);
 assert.equal(sandbox.window.KK_MATH_UPPER_MULTIPLICATION_QUESTIONS.length, 12, 'expected twelve original multiplication-unit questions');
 assert.equal(sandbox.window.KK_MATH_UPPER_DIRECTIONS_QUESTIONS.length, 12, 'expected twelve original directions and position questions');
 for (const q of sandbox.window.KK_MATH_UPPER_DIRECTIONS_QUESTIONS) {
