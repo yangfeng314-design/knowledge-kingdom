@@ -113,6 +113,10 @@ const changeQuestion = sandbox.window.KK_MATH_UPPER_UNIT_QUESTIONS.find(q => q.i
 assert.ok(changeQuestion, 'shopping change question must be present');
 assert.equal(changeQuestion.a[changeQuestion.c], '1元', 'shopping change answer must match its worked explanation');
 assert.match(changeQuestion.e, /10-9=1元/);
+const budgetQuestion = sandbox.window.KK_MATH_UPPER_UNIT_QUESTIONS.find(q => q.id === 'G2-MATH-U-L4-B003');
+assert.ok(budgetQuestion, 'shopping budget question must be present');
+assert.equal(budgetQuestion.a[budgetQuestion.c], '5元5角', 'shopping budget answer must match the yuan-jiao calculation');
+assert.match(budgetQuestion.e, /20元-14元5角=5元5角/);
 assert.equal(sandbox.window.KK_MATH_UPPER_MULTIPLICATION_QUESTIONS.length, 12, 'expected twelve original multiplication-unit questions');
 assert.equal(sandbox.window.KK_MATH_UPPER_DIRECTIONS_QUESTIONS.length, 12, 'expected twelve original directions and position questions');
 for (const q of sandbox.window.KK_MATH_UPPER_DIRECTIONS_QUESTIONS) {
