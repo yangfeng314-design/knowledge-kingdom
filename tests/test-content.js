@@ -111,9 +111,12 @@ for (const q of sandbox.window.KK_MATH_OLYMPIAD_QUESTIONS) {
   assert.ok(q.a.length === 4 && q.a.every(x => typeof x === 'string' && x.trim()));
   assert.ok(Number.isInteger(q.c) && q.c >= 0 && q.c < 4);
   assert.equal(q.a[q.c] !== undefined, true);
-  assert.match(q.reviewStatus, /原创奥数拓展题-待教师复核/);
-  assert.match(q.originality, /不复制竞赛原题/);
-  assert.ok(sandbox.window.KK_MATH_QUESTIONS.some(record => record.id === q.id && record.questionStyle === '奥数思维' && record.olympiadSkill === q.skill));
+  const record = sandbox.window.KK_MATH_QUESTIONS.find(item => item.id === q.id);
+  assert.ok(record, 'every olympiad question must have a metadata record');
+  assert.match(record.reviewStatus, /原创奥数拓展题-待教师复核/);
+  assert.match(record.originality, /不复制竞赛原题/);
+  assert.equal(record.questionStyle, '奥数思维');
+  assert.equal(record.olympiadSkill, q.skill);
 }
 assert.equal(sandbox.window.KK_MATH_CONTEST_QUESTIONS.length, 8, 'expected eight new original contest-style questions');
 const equalSumQuestion = sandbox.window.KK_MATH_CONTEST_QUESTIONS.find(q => q.id === 'G2-MATH-L-L3-C002');
