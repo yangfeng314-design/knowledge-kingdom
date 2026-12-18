@@ -95,6 +95,10 @@ assert.equal(sandbox.window.KK_MATH_UPPER_CLASSIFICATION_QUESTIONS.filter(q => q
 assert.equal(sandbox.window.KK_MATH_UPPER_CLASSIFICATION_QUESTIONS.filter(q => q.level === 2).length, 3);
 assert.equal(sandbox.window.KK_MATH_UPPER_CLASSIFICATION_QUESTIONS.filter(q => q.level === 3).length, 3);
 assert.equal(sandbox.window.KK_MATH_UPPER_CLASSIFICATION_QUESTIONS.filter(q => q.level === 4).length, 3);
+const classificationGroupsQuestion = sandbox.window.KK_MATH_UPPER_CLASSIFICATION_QUESTIONS.find(q => q.id === 'G2-MATH-U-L4-F002');
+assert.ok(classificationGroupsQuestion, 'classification group-count question must be present');
+assert.equal(classificationGroupsQuestion.a[classificationGroupsQuestion.c], '3组', 'classification answer must match the worked explanation');
+assert.match(classificationGroupsQuestion.e, /共3个非空小组/);
 assert.equal(sandbox.window.KK_MATH_CONTEST_QUESTIONS.length, 8, 'expected eight new original contest-style questions');
 const equalSumQuestion = sandbox.window.KK_MATH_CONTEST_QUESTIONS.find(q => q.id === 'G2-MATH-L-L3-C002');
 assert.ok(equalSumQuestion, 'equal-sum grouping question must be present');
