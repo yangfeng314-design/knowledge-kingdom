@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const html = fs.readFileSync('index.html', 'utf8');
 const readme = fs.readFileSync('README.md', 'utf8');
 assert.match(html, /<script src="data\/math-grade2\.js"><\/script>/, 'page must load the extracted question bank');
+assert.ok(html.includes('<script src="data/math-grade2-olympiad.js"></script>'), 'page must load the olympiad challenge bank');
 const appScript = html.match(/<script>([\s\S]*?)<\/script>/i);
 assert.ok(appScript, 'index.html must contain the application script');
 new Function(appScript[1]);
@@ -54,7 +55,7 @@ const bank = sandbox.window.KK_MATH_BANK;
 const records = sandbox.window.KK_MATH_QUESTIONS;
 
 assert.deepEqual(Object.keys(bank).sort(), ['上册', '下册']);
-assert.equal(records.length, 137, 'expected 121 prototype and supplemental question metadata records');
+assert.equal(records.length, 137, 'expected 137 prototype and supplemental question metadata records');
 let total = 0;
 const seenQuestions = new Set();
 const expectedPoints = { '1': 10, '2': 15, '3': 25, '4': 40 };
@@ -79,7 +80,7 @@ for (const term of ['上册', '下册']) {
     }
   }
 }
-assert.equal(total, 137, 'expected 121 questions in the current prototype bank');
+assert.equal(total, 137, 'expected 137 questions in the current prototype bank');
 assert.equal(bank['上册']['1'].length + bank['上册']['2'].length + bank['上册']['3'].length + bank['上册']['4'].length, 115, 'upper-term demo bank count must remain accurate');
 assert.match(readme, /137道.*上册115道、下册22道/, 'README demo-bank counts must match the validated question bank');
 assert.match(readme, /第一阶段优先交付二年级数学上册/, 'README must reflect the upper-term-first delivery scope');
