@@ -82,6 +82,45 @@ body{background:radial-gradient(ellipse at 12% 8%,#fff2b8 0,transparent 24%),rad
 .hero .mascot{display:flex;align-items:center;justify-content:center;min-width:100px;min-height:100px}
 .hero .avatar-doll{transform:scale(1.2)}
 @media(max-width:760px){.hero .mascot{min-width:80px;min-height:85px}}
+
+/* Immersive adventure worlds */
+.adventure-map{gap:24px;margin-top:18px}
+.map-world{min-height:230px;padding:19px 20px 17px;border-radius:27px;border-width:3px;isolation:isolate;box-shadow:0 13px 25px #29425b1c,inset 0 0 0 2px #ffffffa8}
+.map-world:before{content:"";position:absolute;inset:auto -4% -46px -4%;height:115px;border-radius:50% 50% 0 0/35% 35% 0 0;background:linear-gradient(180deg,#ffffff35,#ffffff08);z-index:-1}
+.map-world.forest{background:linear-gradient(180deg,#b9edbd 0%,#e4f8c9 48%,#9bd78b 100%);box-shadow:0 13px 25px #3d82451f,inset 0 0 0 2px #ffffffa8}
+.map-world.ocean{background:linear-gradient(180deg,#8bdcf2 0%,#d1f5ff 48%,#75cde2 100%);box-shadow:0 13px 25px #287d9a20,inset 0 0 0 2px #ffffffa8}
+.map-world.sky{background:linear-gradient(180deg,#8fc9ff 0%,#e4efff 54%,#c6d5ff 100%);box-shadow:0 13px 25px #526db01f,inset 0 0 0 2px #ffffffa8}
+.map-world.castle{background:linear-gradient(180deg,#f7c978 0%,#ffe8bd 53%,#eab7a2 100%);box-shadow:0 13px 25px #9a63331f,inset 0 0 0 2px #ffffffa8}
+.world-title{font-size:18px;font-weight:950;color:#24434b;text-shadow:0 1px #ffffffa8}
+.world-sub{color:#3d6870;font-weight:650}
+.world-art{font-size:48px;filter:drop-shadow(0 7px 3px #31536b33);animation:worldBob 4s ease-in-out infinite}
+@keyframes worldBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.world-landscape{height:76px;position:relative;display:flex;align-items:center;justify-content:space-around;margin:5px -3px 0;overflow:hidden;border-radius:18px}
+.world-landscape .scenery{font-size:36px;filter:drop-shadow(0 5px 2px #28445b33);position:relative;z-index:1}
+.world-landscape .scene-caption{position:absolute;right:12px;bottom:5px;font-size:10px;font-weight:800;letter-spacing:2px;color:#315b64a8}
+.forest .world-landscape{background:linear-gradient(180deg,#a5dfb2,#d5efad 60%,#7dc17c)}
+.ocean .world-landscape{background:linear-gradient(180deg,#8eddf3,#c7f3f8 55%,#56b9d5)}
+.sky .world-landscape{background:linear-gradient(180deg,#a6d6ff,#e6f2ff 65%,#b9caff)}
+.castle .world-landscape{background:linear-gradient(180deg,#ffd99a,#ffeecb 60%,#dba98d)}
+.world-landscape:before,.world-landscape:after{content:"";position:absolute;border-radius:50%;width:190px;height:65px;bottom:-40px;background:#ffffff38}
+.world-landscape:before{left:-20px}.world-landscape:after{right:-25px;bottom:-48px;width:230px}
+.world-nodes{gap:12px 10px;margin-top:15px}
+.map-node{min-height:102px;max-width:180px;border:2px solid #ffffff;background:#ffffffed;border-radius:20px;padding:11px 9px;box-shadow:0 7px 13px #27485b20;transition:transform .18s,box-shadow .18s}
+.map-node:not(:disabled):active{transform:translateY(2px) scale(.98)}
+.map-node .node-icon{display:grid;place-items:center;width:39px;height:39px;margin:0 auto 6px;border-radius:14px;background:#f0f7ff;font-size:23px;box-shadow:inset 0 0 0 1px #dce9f5}
+.map-node strong{font-size:12px;color:#33465b}
+.map-node small{font-size:10px;color:#738096}
+.map-node.done{background:linear-gradient(180deg,#f3fff6,#dff9e9);border-color:#5fc78e}
+.map-node.done .node-icon{background:#c8f1d8}
+.map-node.current{background:linear-gradient(180deg,#fffdf0,#fff1bd);border:3px solid #efaF38;padding:10px 8px;box-shadow:0 0 0 4px #f6c85b4d,0 8px 16px #926d272e;transform:translateY(-3px)}
+.map-node.current .node-icon{background:#ffe08b}
+.map-node.locked{opacity:.62;filter:grayscale(.35);background:#f2f4f5}
+.map-progress{height:9px;background:#ffffff99;border:1px solid #ffffffa8;margin-top:14px}
+.map-progress span{background:linear-gradient(90deg,#36a879,#b1d94f)}
+.map-legend{font-weight:700;color:#52697b}
+.map-hint{padding:10px 13px;border-radius:13px;background:#ffffffb8;color:#4e687b}
+@media(max-width:600px){.map-world{padding:14px;min-height:210px}.world-landscape{height:62px}.world-landscape .scenery{font-size:29px}.map-node{min-width:calc(50% - 8px);min-height:96px}.world-title{font-size:16px}.world-art{font-size:38px}}
+
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">✦</div><div><h1>小学知识王国</h1><p id="brandSubtitle">二年级 · 数学冒险岛</p></div></div><div class="stats"><div class="stat">🪙 <span id="points">0</span><small>可用积分</small></div><div class="stat">🏅 <span id="done">0</span><small>完成题目</small></div></div></header>
@@ -162,7 +201,7 @@ function renderTopics(){
   }).join("");
   const finished=w.topics.filter(t=>t.done).length;
   const pct=w.topics.length?Math.round(finished/w.topics.length*100):0;
-  return '<section class="map-world '+w.cls+'"><div class="world-head"><div><div class="world-title">'+w.title+'</div><div class="world-sub">'+w.sub+'</div></div><div class="world-art" aria-hidden="true">'+w.art+'</div></div><div class="world-nodes">'+nodes+'</div><div class="map-progress"><span style="width:'+pct+'%"></span></div></section>';
+  const scenery={forest:'<span class="scenery">🌲</span><span class="scenery">🦋</span><span class="scenery">🌳</span><span class="scenery">🍄</span><span class="scenery">🌲</span>',ocean:'<span class="scenery">🏝️</span><span class="scenery">🐠</span><span class="scenery">🪸</span><span class="scenery">🐚</span><span class="scenery">🏝️</span>',sky:'<span class="scenery">☁️</span><span class="scenery">🏰</span><span class="scenery">🌈</span><span class="scenery">🪽</span><span class="scenery">☁️</span>',castle:'<span class="scenery">⛰️</span><span class="scenery">🏰</span><span class="scenery">🛡️</span><span class="scenery">👑</span><span class="scenery">⛰️</span>'}[w.id]; return '<section class="map-world '+w.cls+'"><div class="world-head"><div><div class="world-title">'+w.title+'</div><div class="world-sub">'+w.sub+'</div></div><div class="world-art" aria-hidden="true">'+w.art+'</div></div><div class="world-landscape" aria-hidden="true">'+scenery+'<span class="scene-caption">ADVENTURE WORLD</span></div><div class="world-nodes">'+nodes+'</div><div class="map-progress"><span style="width:'+pct+'%"></span></div></section>';
  }).join("");
  $("adventureMap").innerHTML='<div class="map-legend"><span><i></i> 已通关</span><span><i class="current-dot"></i> 当前关卡</span><span><i class="lock-dot"></i> 待解锁</span></div>'+worldHtml+'<p class="map-hint">🧭 按路线逐关探索：完成当前知识点全部题目后，下一站自动开放。已通关的关卡可以再次进入复习，星星积分不会重复发放。</p>';
  $("topicSummary").textContent=topics.length+"个冒险关卡 · "+doneCount+"/"+topics.length+"关已通关 · "+unlockedCount+"关已开放";
