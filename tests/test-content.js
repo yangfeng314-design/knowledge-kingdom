@@ -34,6 +34,8 @@ const sandbox = { window: {} };
 vm.runInNewContext(dataScript, sandbox);
 const contestScript = fs.readFileSync('data/math-grade2-contest.js', 'utf8');
 vm.runInNewContext(contestScript, sandbox);
+const olympiadScript = fs.readFileSync('data/math-grade2-olympiad.js', 'utf8');
+vm.runInNewContext(olympiadScript, sandbox);
 const geometryScript = fs.readFileSync('data/math-grade2-geometry.js', 'utf8');
 vm.runInNewContext(geometryScript, sandbox);
 const additionsScript = fs.readFileSync('data/math-grade2-upper-additions.js', 'utf8');
@@ -52,7 +54,7 @@ const bank = sandbox.window.KK_MATH_BANK;
 const records = sandbox.window.KK_MATH_QUESTIONS;
 
 assert.deepEqual(Object.keys(bank).sort(), ['上册', '下册']);
-assert.equal(records.length, 121, 'expected 121 prototype and supplemental question metadata records');
+assert.equal(records.length, 137, 'expected 121 prototype and supplemental question metadata records');
 let total = 0;
 const seenQuestions = new Set();
 const expectedPoints = { '1': 10, '2': 15, '3': 25, '4': 40 };
@@ -77,11 +79,11 @@ for (const term of ['上册', '下册']) {
     }
   }
 }
-assert.equal(total, 121, 'expected 121 questions in the current prototype bank');
-assert.equal(bank['上册']['1'].length + bank['上册']['2'].length + bank['上册']['3'].length + bank['上册']['4'].length, 99, 'upper-term demo bank count must remain accurate');
-assert.match(readme, /121道.*上册99道、下册22道/, 'README demo-bank counts must match the validated question bank');
+assert.equal(total, 137, 'expected 121 questions in the current prototype bank');
+assert.equal(bank['上册']['1'].length + bank['上册']['2'].length + bank['上册']['3'].length + bank['上册']['4'].length, 115, 'upper-term demo bank count must remain accurate');
+assert.match(readme, /137道.*上册115道、下册22道/, 'README demo-bank counts must match the validated question bank');
 assert.match(readme, /第一阶段优先交付二年级数学上册/, 'README must reflect the upper-term-first delivery scope');
-const expectedDistribution = { '上册': { '1': 23, '2': 23, '3': 27, '4': 26 }, '下册': { '1': 4, '2': 4, '3': 7, '4': 7 } };
+const expectedDistribution = { '上册': { '1': 23, '2': 23, '3': 35, '4': 34 }, '下册': { '1': 4, '2': 4, '3': 7, '4': 7 } };
 for (const term of ['上册', '下册']) {
   for (const level of ['1', '2', '3', '4']) {
     assert.equal(bank[term][level].length, expectedDistribution[term][level], term + ' level ' + level + ' question count mismatch');
@@ -99,6 +101,19 @@ const classificationGroupsQuestion = sandbox.window.KK_MATH_UPPER_CLASSIFICATION
 assert.ok(classificationGroupsQuestion, 'classification group-count question must be present');
 assert.equal(classificationGroupsQuestion.a[classificationGroupsQuestion.c], '3组', 'classification answer must match the worked explanation');
 assert.match(classificationGroupsQuestion.e, /共3个非空小组/);
+assert.equal(sandbox.window.KK_MATH_OLYMPIAD_QUESTIONS.length, 16, 'expected sixteen original olympiad-style questions');
+assert.equal(sandbox.window.KK_MATH_OLYMPIAD_QUESTIONS.filter(q => q.level === 3).length, 8, 'olympiad bank must have eight level-3 questions');
+assert.equal(sandbox.window.KK_MATH_OLYMPIAD_QUESTIONS.filter(q => q.level === 4).length, 8, 'olympiad bank must have eight level-4 questions');
+for (const q of sandbox.window.KK_MATH_OLYMPIAD_QUESTIONS) {
+  assert.match(q.id, /^G2-MATH-U-L[34]-O00[1-8]$/);
+  assert.ok(q.q && q.h && q.e && q.v && q.skill);
+  assert.ok(q.a.length === 4 && q.a.every(x => typeof x === 'string' && x.trim()));
+  assert.ok(Number.isInteger(q.c) && q.c >= 0 && q.c < 4);
+  assert.equal(q.a[q.c] !== undefined, true);
+  assert.match(q.reviewStatus, /原创奥数拓展题-待教师复核/);
+  assert.match(q.originality, /不复制竞赛原题/);
+  assert.ok(sandbox.window.KK_MATH_QUESTIONS.some(record => record.id === q.id && record.questionStyle === '奥数思维' && record.olympiadSkill === q.skill));
+}
 assert.equal(sandbox.window.KK_MATH_CONTEST_QUESTIONS.length, 8, 'expected eight new original contest-style questions');
 const equalSumQuestion = sandbox.window.KK_MATH_CONTEST_QUESTIONS.find(q => q.id === 'G2-MATH-L-L3-C002');
 assert.ok(equalSumQuestion, 'equal-sum grouping question must be present');
