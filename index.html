@@ -67,6 +67,20 @@ body{background:radial-gradient(ellipse at 12% 8%,#fff2b8 0,transparent 24%),rad
 .map-progress span{height:100%;display:block;background:linear-gradient(90deg,#49b58c,#a5d95f);border-radius:10px}
 .map-hint{font-size:12px;color:#627489;margin:8px 2px 0;line-height:1.6}
 @media(max-width:600px){.map-world{padding:13px}.map-node{min-width:calc(50% - 8px);max-width:none}.world-title{font-size:14px}.world-art{font-size:31px}}
+/* Illustrated adventure worlds */
+.map-world{padding:0;min-height:0;border:3px solid #fff;border-radius:25px;overflow:hidden;box-shadow:0 12px 28px #29425b20}
+.world-head{padding:16px 19px 9px}.world-title{font-size:19px;font-weight:950;color:#24445a}.world-sub{font-size:12px;color:#587184}
+.world-landscape{height:clamp(225px,38vw,340px);position:relative;overflow:hidden;isolation:isolate}
+.world-landscape svg{display:block;width:100%;height:100%}
+.world-landscape .scene-caption{position:absolute;right:13px;bottom:8px;color:#fff;font-size:9px;letter-spacing:2px;font-weight:900;text-shadow:0 1px 4px #345}
+.world-nodes{display:flex;flex-wrap:wrap;gap:8px;padding:13px 15px 5px;background:#ffffffb8}
+.map-node{min-width:0;max-width:none;flex:1 1 135px;padding:9px 8px;border-radius:14px}.map-node .node-icon{font-size:21px}.map-node strong{font-size:11px}.map-node small{font-size:10px}
+.map-progress{margin:8px 15px 15px;height:9px;background:#ffffffb8}
+.map-world.forest .world-landscape{background:linear-gradient(#9be0b5,#d5ef9a)}
+.map-world.ocean .world-landscape{background:linear-gradient(#7ddcf4,#b6eff7)}
+.map-world.sky .world-landscape{background:linear-gradient(#78c6ff,#e1f2ff)}
+.map-world.castle .world-landscape{background:linear-gradient(#f4c77b,#e8e6a0)}
+@media(max-width:600px){.world-head{padding:13px 14px 7px}.world-title{font-size:16px}.world-art{font-size:30px}.world-landscape{height:230px}.world-nodes{padding:10px}.map-node{flex-basis:calc(50% - 8px)}}
 
 /* Wearable avatar equipment: gear is rendered as layered character accessories */
 .avatar-doll{position:relative;display:inline-block;width:78px;height:76px;vertical-align:middle;isolation:isolate}
@@ -188,6 +202,16 @@ $("shopGrid").addEventListener("click",e=>{const b=e.target.closest("[data-gear]
 
 const questionRecords=window.KK_MATH_QUESTIONS||[];
 function recordFor(q){return questionRecords.find(r=>r.term===term&&Number(r.level)===Number(level)&&r.q===q.q)}
+function worldScene(id){
+ const defs='<defs><linearGradient id="water" x2="0" y2="1"><stop stop-color="#8ce7f7"/><stop offset="1" stop-color="#168fc4"/></linearGradient></defs>';
+ const scenes={
+ forest:'<rect width="900" height="390" fill="#a9e4a3"/><path d="M0 260 Q150 180 270 245 T520 230 T900 255 V390 H0Z" fill="#69bd70"/><path d="M-20 300 C120 240 190 330 310 275 S520 190 610 260 S770 330 930 225" fill="none" stroke="#d8b879" stroke-width="48" stroke-linecap="round"/><path d="M-20 300 C120 240 190 330 310 275 S520 190 610 260 S770 330 930 225" fill="none" stroke="#f5dfa8" stroke-width="34" stroke-linecap="round"/><g fill="#348d54"><circle cx="75" cy="95" r="54"/><circle cx="160" cy="55" r="43"/><circle cx="750" cy="70" r="62"/><circle cx="835" cy="150" r="47"/><circle cx="650" cy="330" r="52"/><circle cx="250" cy="350" r="46"/></g><g fill="#70c96b"><circle cx="75" cy="83" r="43"/><circle cx="160" cy="47" r="34"/><circle cx="750" cy="58" r="50"/><circle cx="835" cy="140" r="37"/><circle cx="650" cy="318" r="40"/><circle cx="250" cy="338" r="36"/></g><g font-size="48"><text x="360" y="95">🏰</text><text x="515" y="145">🌳</text><text x="90" y="225">🍄</text><text x="770" y="270">🦊</text><text x="420" y="345">🌼</text><text x="300" y="165">🐿️</text></g>',
+ ocean:'<rect width="900" height="390" fill="url(#water)"/><path d="M0 70 Q120 20 240 70 T480 70 T720 65 T960 70" fill="none" stroke="#d7fbff" stroke-width="18" opacity=".6"/><g fill="#f7d58b" stroke="#e6b967" stroke-width="7"><path d="M65 210 Q90 110 200 120 Q300 140 280 245 Q220 315 115 285Z"/><path d="M390 90 Q470 25 565 85 Q640 145 575 205 Q480 235 420 175Z"/><path d="M650 245 Q730 160 840 210 Q905 285 820 345 Q710 365 650 300Z"/></g><g fill="#55bd78"><path d="M100 210q60-100 130-45q-35 110-130 45"/><path d="M440 105q70-75 120-10q-45 85-120 10"/><path d="M700 260q80-90 120-20q-55 90-120 20"/></g><path d="M190 215 C300 315 360 25 495 135 S690 350 780 275" fill="none" stroke="#fff4c4" stroke-width="12" stroke-dasharray="20 17"/><g font-size="48"><text x="90" y="180">🌴</text><text x="210" y="270">🐢</text><text x="465" y="145">🐚</text><text x="530" y="100">🐬</text><text x="730" y="290">🐠</text><text x="800" y="235">🌴</text><text x="340" y="220">🦀</text><text x="610" y="190">⛵</text></g>',
+ sky:'<rect width="900" height="390" fill="#91ceff"/><circle cx="740" cy="65" r="42" fill="#fff3a7"/><g fill="#fff" opacity=".9"><ellipse cx="120" cy="80" rx="90" ry="30"/><ellipse cx="800" cy="180" rx="110" ry="34"/><ellipse cx="360" cy="50" rx="85" ry="24"/></g><path d="M0 300 Q160 250 290 305 T570 285 T900 310 V390 H0Z" fill="#d6edff"/><g fill="#8edc9c" stroke="#65bd8c" stroke-width="8"><path d="M65 230 Q80 165 170 175 Q235 180 245 245 Q200 285 105 275Z"/><path d="M330 160 Q370 85 475 115 Q560 140 540 210 Q440 245 355 205Z"/><path d="M650 245 Q690 170 795 185 Q870 205 865 280 Q760 325 680 290Z"/></g><path d="M180 220 Q270 90 390 170 T720 245" fill="none" stroke="#f7c95e" stroke-width="18" stroke-linecap="round"/><path d="M180 220 Q270 90 390 170 T720 245" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="14 13"/><g font-size="54"><text x="90" y="230">🏰</text><text x="390" y="155">🦉</text><text x="700" y="245">🦅</text><text x="520" y="90">🌈</text><text x="250" y="110">☁️</text><text x="810" y="120">⭐</text></g>',
+ castle:'<rect width="900" height="390" fill="#f4d18b"/><path d="M0 275 Q140 205 280 260 T570 240 T900 265 V390 H0Z" fill="#9bcf75"/><path d="M0 325 Q170 270 320 315 T650 300 T900 330" fill="none" stroke="#d8b879" stroke-width="40"/><g fill="#d6a66c" stroke="#b77d4c" stroke-width="8"><path d="M75 95 L175 35 L270 95 V230 H75Z"/><path d="M610 80 L720 25 L835 80 V220 H610Z"/></g><g fill="#fff0c7"><path d="M110 130h45v65h-45zM190 130h45v65h-45zM655 115h45v65h-45zM750 115h45v65h-45z"/></g><path d="M210 290 Q350 220 450 290 T700 275" fill="none" stroke="#f4e2b4" stroke-width="34" stroke-linecap="round"/><g font-size="55"><text x="355" y="145">👑</text><text x="420" y="250">🦁</text><text x="90" y="290">🐘</text><text x="760" y="300">🦒</text><text x="520" y="100">🛡️</text><text x="300" y="345">🌻</text></g>'
+ };
+ return '<svg viewBox="0 0 900 390" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+({forest:"森林道路、城堡与树木",ocean:"海洋岛屿、航线与海洋动物",sky:"天空浮岛、彩虹桥与城堡",castle:"草原王国、城堡与动物"}[id]||"冒险地图")+'">'+defs+scenes[id]+'</svg>';
+}
 function renderTopics(){
  const questions=bank[term][level];
  const names=[...new Set(questions.map(q=>recordFor(q)?.knowledgePoint||"未分类"))];
@@ -224,7 +248,7 @@ function renderTopics(){
   }).join("");
   const finished=w.topics.filter(t=>t.done).length;
   const pct=w.topics.length?Math.round(finished/w.topics.length*100):0;
-  const scenery={forest:'<span class="scenery">🌲</span><span class="scenery">🦋</span><span class="scenery">🌳</span><span class="scenery">🍄</span><span class="scenery">🌲</span>',ocean:'<span class="scenery">🏝️</span><span class="scenery">🐠</span><span class="scenery">🪸</span><span class="scenery">🐚</span><span class="scenery">🏝️</span>',sky:'<span class="scenery">☁️</span><span class="scenery">🏰</span><span class="scenery">🌈</span><span class="scenery">🪽</span><span class="scenery">☁️</span>',castle:'<span class="scenery">⛰️</span><span class="scenery">🏰</span><span class="scenery">🛡️</span><span class="scenery">👑</span><span class="scenery">⛰️</span>'}[w.id]; return '<section class="map-world '+w.cls+'"><div class="world-head"><div><div class="world-title">'+w.title+'</div><div class="world-sub">'+w.sub+'</div></div><div class="world-art" aria-hidden="true">'+w.art+'</div></div><div class="world-landscape" aria-hidden="true">'+scenery+'<span class="scene-caption">ADVENTURE WORLD</span></div><div class="world-nodes">'+nodes+'</div><div class="map-progress"><span style="width:'+pct+'%"></span></div></section>';
+   return '<section class="map-world '+w.cls+'"><div class="world-head"><div><div class="world-title">'+w.title+'</div><div class="world-sub">'+w.sub+'</div></div><div class="world-art" aria-hidden="true">'+w.art+'</div></div><div class="world-landscape">'+worldScene(w.id)+'<span class="scene-caption">ADVENTURE WORLD</span></div><div class="world-nodes">'+nodes+'</div><div class="map-progress"><span style="width:'+pct+'%"></span></div></section>';
  }).join("");
  $("adventureMap").innerHTML='<div class="map-legend"><span><i></i> 已通关</span><span><i class="current-dot"></i> 当前关卡</span><span><i class="lock-dot"></i> 待解锁</span></div>'+worldHtml+'<p class="map-hint">🧭 按路线逐关探索：完成当前知识点全部题目后，下一站自动开放。已通关的关卡可以再次进入复习，星星积分不会重复发放。</p>';
  $("topicSummary").textContent=topics.length+"个冒险关卡 · "+doneCount+"/"+topics.length+"关已通关 · "+unlockedCount+"关已开放";
