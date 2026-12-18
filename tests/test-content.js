@@ -119,6 +119,23 @@ assert.equal(budgetQuestion.a[budgetQuestion.c], '5元5角', 'shopping budget an
 assert.match(budgetQuestion.e, /20元-14元5角=5元5角/);
 assert.equal(sandbox.window.KK_MATH_UPPER_MULTIPLICATION_QUESTIONS.length, 12, 'expected twelve original multiplication-unit questions');
 assert.equal(sandbox.window.KK_MATH_UPPER_DIRECTIONS_QUESTIONS.length, 12, 'expected twelve original directions and position questions');
+const kingMultiplication = sandbox.window.KK_MATH_UPPER_MULTIPLICATION_QUESTIONS.find(q => q.id === 'G2-MATH-U-L4-D001');
+assert.ok(kingMultiplication);
+assert.equal(kingMultiplication.a[kingMultiplication.c], '25把');
+assert.match(kingMultiplication.e, /40-24=16把/);
+assert.match(kingMultiplication.e, /16\+9=25把/);
+const kingDirections = sandbox.window.KK_MATH_UPPER_DIRECTIONS_QUESTIONS.find(q => q.id === 'G2-MATH-U-L4-E001');
+assert.ok(kingDirections);
+assert.equal(kingDirections.a[kingDirections.c], '东面');
+assert.match(kingDirections.e, /终点在起点东面/);
+const kingPattern = sandbox.window.KK_MATH_UPPER_MATH_PLAZA_QUESTIONS.find(q => q.id === 'G2-MATH-U-L4-M002');
+assert.ok(kingPattern);
+assert.equal(kingPattern.a[kingPattern.c], '9，6');
+assert.match(kingPattern.e, /奇数位置/);
+const kingGeometry = sandbox.window.KK_MATH_GEOMETRY_QUESTIONS.find(q => q.id === 'G2-MATH-U-L4-G001');
+assert.ok(kingGeometry);
+assert.equal(kingGeometry.a[kingGeometry.c], '10厘米');
+assert.match(kingGeometry.e, /周长不变/);
 for (const q of sandbox.window.KK_MATH_UPPER_DIRECTIONS_QUESTIONS) {
   assert.match(q.id, /^G2-MATH-U-L[1-4]-E00[1-3]$/);
   assert.ok(q.q && q.h && q.e && q.v);
