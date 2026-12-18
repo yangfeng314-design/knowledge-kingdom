@@ -114,7 +114,7 @@ const $=id=>document.getElementById(id);
 let grade=2,term="上册",level=1,index=0,points=0,done=0,answered=false,reviewMode=false,selectedTopic="全部知识点";
 let solved=new Set(),wrong=new Set();
 const animals=[{id:"panda",name:"熊猫探险家",emoji:"🐼"},{id:"fox",name:"狐狸向导",emoji:"🦊"},{id:"lion",name:"狮子队长",emoji:"🦁"},{id:"rabbit",name:"兔子飞侠",emoji:"🐰"},{id:"dolphin",name:"海豚伙伴",emoji:"🐬"},{id:"tiger",name:"小老虎",emoji:"🐯"}];
-const gearCatalog=[{id:"hat",name:"星星探险帽",emoji:"🎩",price:30,slot:"头饰",slotClass:"hat"},{id:"cape",name:"彩虹披风",emoji:"🦸",price:60,slot:"披风",slotClass:"cape"},{id:"wings",name:"闪光翅膀",emoji:"🪽",price:100,slot:"背饰",slotClass:"wings"},{id:"bag",name:"魔法旅行包",emoji:"🎒",price:45,slot:"背包",slotClass:"bag"},{id:"crown",name:"小小王者冠",emoji:"👑",price:150,slot:"头饰"},{id:"wand",name:"星光魔法棒",emoji:"🪄",price:80,slot:"手持",slotClass:"wand"}];
+const gearCatalog=[{id:"hat",name:"星星探险帽",emoji:"🎩",price:30,slot:"头饰",slotClass:"hat"},{id:"cape",name:"彩虹披风",emoji:"🦸",price:60,slot:"披风",slotClass:"cape"},{id:"wings",name:"闪光翅膀",emoji:"🪽",price:100,slot:"背饰",slotClass:"wings"},{id:"bag",name:"魔法旅行包",emoji:"🎒",price:45,slot:"背包",slotClass:"bag"},{id:"crown",name:"小小王者冠",emoji:"👑",price:150,slot:"头饰",slotClass:"crown"},{id:"wand",name:"星光魔法棒",emoji:"🪄",price:80,slot:"手持",slotClass:"wand"}];
 let avatarState={animal:"panda",owned:[],equipped:{}};
 try{avatarState={...avatarState,...JSON.parse(localStorage.getItem("kk-avatar-shop-v1")||"{}")}}catch(e){}
 function saveAvatar(){try{localStorage.setItem("kk-avatar-shop-v1",JSON.stringify(avatarState))}catch(e){}}
