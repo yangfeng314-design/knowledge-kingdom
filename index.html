@@ -41,6 +41,32 @@ body{background:radial-gradient(ellipse at 12% 8%,#fff2b8 0,transparent 24%),rad
 .avatar-preview .avatar{font-size:46px}.avatar-preview p{margin:3px 0;color:var(--muted);font-size:12px}
 .hero-cta{display:inline-flex;margin-top:15px;padding:10px 16px;border-radius:13px;background:#fff;color:#237c6c;text-decoration:none;font-weight:800;box-shadow:0 5px 12px #145b4b33}
 @media(max-width:760px){.hero{min-height:190px;padding:22px}.hero .mascot{font-size:62px}.animal-choice{flex-basis:28%}}
+
+.adventure-map{display:grid;gap:18px;margin-top:14px}
+.map-world{position:relative;overflow:hidden;border:2px solid #fff;border-radius:23px;padding:17px;background:linear-gradient(135deg,#e4f8df,#f8ffe9);box-shadow:inset 0 0 0 1px #cfe8c8,0 8px 18px #375c3512}
+.map-world.ocean{background:linear-gradient(135deg,#dff7ff,#eaf4ff);box-shadow:inset 0 0 0 1px #bfe5f4,0 8px 18px #375c3512}
+.map-world.sky{background:linear-gradient(135deg,#f0eaff,#e9f4ff);box-shadow:inset 0 0 0 1px #d7cafa,0 8px 18px #375c3512}
+.map-world.castle{background:linear-gradient(135deg,#fff1d7,#fff8ed);box-shadow:inset 0 0 0 1px #f2d8a9,0 8px 18px #375c3512}
+.world-head{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.world-title{font-size:16px;font-weight:900;color:#30475a}.world-sub{font-size:11px;color:#66778a;margin-top:3px}
+.world-art{font-size:37px;filter:drop-shadow(0 4px 2px #3a526222)}
+.world-nodes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 7px;margin-top:14px;position:relative;z-index:1}
+.map-node{position:relative;min-width:108px;max-width:160px;flex:1 1 110px;border:2px solid #fff;border-radius:17px;background:#ffffffdf;padding:10px 9px;text-align:center;box-shadow:0 4px 10px #28485a12;cursor:pointer;color:#34445b;font:inherit;touch-action:manipulation}
+.map-node .node-icon{display:block;font-size:27px;margin-bottom:3px}
+.map-node strong{display:block;font-size:12px;line-height:1.35}
+.map-node small{display:block;color:#778398;font-size:10px;margin-top:4px}
+.map-node.done{background:#e5fff0;border-color:#69c99a}
+.map-node.current{background:#fff8d9;border-color:#efbd4d;box-shadow:0 0 0 3px #efbd4d33,0 5px 14px #28485a16}
+.map-node.locked{filter:saturate(.45);opacity:.68;cursor:not-allowed;background:#f3f4f6}
+.map-node:disabled{cursor:not-allowed}
+.map-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:#738095;margin:3px 2px}
+.map-legend span{display:flex;align-items:center;gap:5px}
+.map-legend i{width:9px;height:9px;border-radius:50%;display:inline-block;background:#69c99a}
+.map-legend .current-dot{background:#efbd4d}.map-legend .lock-dot{background:#aab2c0}
+.map-progress{height:7px;border-radius:10px;background:#ffffffb8;margin-top:11px;overflow:hidden}
+.map-progress span{height:100%;display:block;background:linear-gradient(90deg,#49b58c,#a5d95f);border-radius:10px}
+.map-hint{font-size:12px;color:#627489;margin:8px 2px 0;line-height:1.6}
+@media(max-width:600px){.map-world{padding:13px}.map-node{min-width:calc(50% - 8px);max-width:none}.world-title{font-size:14px}.world-art{font-size:31px}}
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">✦</div><div><h1>小学知识王国</h1><p id="brandSubtitle">二年级 · 数学冒险岛</p></div></div><div class="stats"><div class="stat">🪙 <span id="points">0</span><small>可用积分</small></div><div class="stat">🏅 <span id="done">0</span><small>完成题目</small></div></div></header>
@@ -53,7 +79,7 @@ body{background:radial-gradient(ellipse at 12% 8%,#fff2b8 0,transparent 24%),rad
 <button class="level" data-level="2"><strong>⭐⭐ 二星 · 能力提升</strong><small>灵活运用，举一反三</small></button>
 <button class="level" data-level="3"><strong>⭐⭐⭐ 三星 · 思维挑战</strong><small>观察规律，开动脑筋</small></button>
 <button class="level" data-level="4"><strong>👑 四星 · 王者挑战</strong><small>综合思考，成为王者</small></button></div></section>
-<section class="panel" id="topicPanel"><div class="section-head"><h3>🧩 选择知识点关卡</h3><span class="sub" id="topicSummary">按知识点练习，逐项点亮</span></div><div class="topic-grid" id="topicList" aria-label="知识点关卡"></div><p class="notice">知识点名称来自当前演示题的暂拟标签，仍需按学校实际教材核对；没有题目的知识点不会提前显示为已开放关卡。</p></section>
+<section class="panel" id="topicPanel"><div class="section-head"><h3>🧩 选择知识点关卡</h3><span class="sub" id="topicSummary">按知识点练习，逐项点亮</span></div><div id="adventureMap" class="adventure-map" aria-label="动物冒险闯关地图"></div><div class="topic-grid" id="topicList" aria-label="知识点关卡" hidden></div><p class="notice">知识点名称来自当前演示题的暂拟标签，仍需按学校实际教材核对；没有题目的知识点不会提前显示为已开放关卡。</p></section>
 <div class="game"><section class="panel question-card"><div class="qmeta"><span id="stage">上册 · 一星基础关</span><span id="qcount">第 1 题</span></div><div class="qtitle" id="question">36 + 27 = ？</div><div class="visual-area" id="visualArea" aria-label="题目图形示意"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="actions"><button class="action secondary" id="hint">💡 给我提示</button><button class="action mutedbtn" id="explain">📖 查看解析</button><button class="action primary" id="next" disabled>下一题 →</button></div></section>
 <aside class="panel side"><h3>🎒 我的闯关进度</h3><div><strong id="progressText">0 / 1 题</strong><div class="progress"><span id="progressBar"></span></div></div><p id="progressNote">答对题目即可获得积分。答错不扣分，可以先看提示再试一次。</p><button class="action secondary" id="reviewBtn" style="width:100%;margin-top:8px">📝 错题重练（<span id="wrongCount">0</span>）</button><h3 style="margin-top:22px">🎁 本关奖励</h3><span class="pill">基础答对 +10分</span><span class="pill">挑战答对 +25分</span><span class="pill">王者答对 +40分</span><p class="notice">当前为可交互原型。题目用于验证闯关流程，正式上线前将逐题核对上海学校实际使用教材及教学进度。</p></aside></div>
 <div class="footer">Knowledge Kingdom · 学习有趣，成长有迹可循</div></main>
@@ -85,7 +111,54 @@ $("shopGrid").addEventListener("click",e=>{const b=e.target.closest("[data-gear]
 
 const questionRecords=window.KK_MATH_QUESTIONS||[];
 function recordFor(q){return questionRecords.find(r=>r.term===term&&Number(r.level)===Number(level)&&r.q===q.q)}
-function renderTopics(){const list=bank[term][level].map(q=>recordFor(q)?.knowledgePoint||"未分类");const names=[...new Set(list)];const counts=names.map(name=>({name,total:list.filter(x=>x===name).length,done:list.reduce((n,x,i)=>n+(x===name&&solved.has(term+"-"+level+"-"+i)?1:0),0)}));if(selectedTopic!=="全部知识点"&&!names.includes(selectedTopic))selectedTopic="全部知识点";const allDone=bank[term][level].filter((q,i)=>solved.has(term+"-"+level+"-"+i)).length;const allButton='<button class="topic-chip '+(selectedTopic==="全部知识点"?"active":"")+'" data-topic="全部知识点"><span><strong>🌟 全部知识点</strong><small>本难度全部演示题</small></span><span class="topic-count">'+allDone+'/'+bank[term][level].length+'</span></button>';const buttons=counts.map(x=>'<button class="topic-chip '+(selectedTopic===x.name?"active":"")+'" data-topic="'+x.name.replace(/"/g,"&quot;")+'"><span><strong>'+x.name+'</strong><small>知识点练习关</small></span><span class="topic-count">'+x.done+'/'+x.total+'</span></button>').join("");$("topicList").innerHTML=allButton+buttons;$("topicSummary").textContent=names.length+"个知识点 · "+allDone+"/"+bank[term][level].length+"题已完成"}
+function renderTopics(){
+ const questions=bank[term][level];
+ const names=[...new Set(questions.map(q=>recordFor(q)?.knowledgePoint||"未分类"))];
+ const topics=names.map((name,idx)=>{
+  const ids=questions.map((q,i)=>({q,i})).filter(x=>(recordFor(x.q)?.knowledgePoint||"未分类")===name).map(x=>x.i);
+  const total=ids.length,complete=ids.filter(i=>solved.has(term+"-"+level+"-"+i)).length;
+  return {name,total,complete,idx,done:complete===total&&total>0};
+ });
+ if(selectedTopic!=="全部知识点"&&!names.includes(selectedTopic))selectedTopic="全部知识点";
+ const worlds=[
+  {id:"forest",title:"🌳 森林启程岛",sub:"数与运算 · 从这里踏上冒险",art:"🌲🐿️",cls:"forest",match:/数|加减|乘法|计算|算式|购物|人民币|钱|时间|长度|测量/},
+  {id:"ocean",title:"🐠 海洋发现岛",sub:"分类观察 · 发现图形的秘密",art:"🐬🐚",cls:"ocean",match:/分类|图形|几何|周长|面积|方格|旋转|轴对称|空间/},
+  {id:"sky",title:"☁️ 天空智慧岛",sub:"规律与推理 · 让思维飞起来",art:"🦉🌈",cls:"sky",match:/规律|推理|逻辑|方向|路线|路径|数列|枚举|计数|幻方/},
+  {id:"castle",title:"🏰 王者挑战岛",sub:"综合挑战 · 向终点宝箱进发",art:"🦁👑",cls:"castle",match:/.^/}
+ ];
+ const assigned=new Set();
+ const groups=worlds.map((w,wi)=>{
+  let group=topics.filter(t=>!assigned.has(t.name)&&w.match.test(t.name));
+  if(wi===3)group=topics.filter(t=>!assigned.has(t.name));
+  group.forEach(t=>assigned.add(t.name));
+  return {...w,topics:group};
+ }).filter(w=>w.topics.length);
+ let previousComplete=true,unlockedCount=0,doneCount=topics.filter(t=>t.done).length;
+ const worldHtml=groups.map(w=>{
+  const nodes=w.topics.map(t=>{
+   const unlocked=previousComplete;
+   if(unlocked)unlockedCount++;
+   const active=selectedTopic===t.name;
+   const icon=t.done?"🏅":!unlocked?"🔒":active?"🐾":"📍";
+   const cls="map-node"+(t.done?" done":"")+(active?" current":"")+(unlocked?"":" locked");
+   const html='<button class="'+cls+'" data-map-topic="'+t.name.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'" '+(unlocked?"":"disabled aria-disabled=\"true\"")+'><span class="node-icon">'+icon+'</span><strong>'+t.name+'</strong><small>'+t.complete+'/'+t.total+' 题完成'+(t.done?" · 已通关":!unlocked?" · 前置关卡未完成":active?" · 正在挑战":" · 点击进入")+'</small></button>';
+   if(!t.done)previousComplete=false;
+   return html;
+  }).join("");
+  const finished=w.topics.filter(t=>t.done).length;
+  const pct=w.topics.length?Math.round(finished/w.topics.length*100):0;
+  return '<section class="map-world '+w.cls+'"><div class="world-head"><div><div class="world-title">'+w.title+'</div><div class="world-sub">'+w.sub+'</div></div><div class="world-art" aria-hidden="true">'+w.art+'</div></div><div class="world-nodes">'+nodes+'</div><div class="map-progress"><span style="width:'+pct+'%"></span></div></section>';
+ }).join("");
+ $("adventureMap").innerHTML='<div class="map-legend"><span><i></i> 已通关</span><span><i class="current-dot"></i> 当前关卡</span><span><i class="lock-dot"></i> 待解锁</span></div>'+worldHtml+'<p class="map-hint">🧭 按路线逐关探索：完成当前知识点全部题目后，下一站自动开放。已通关的关卡可以再次进入复习，星星积分不会重复发放。</p>';
+ $("topicSummary").textContent=topics.length+"个冒险关卡 · "+doneCount+"/"+topics.length+"关已通关 · "+unlockedCount+"关已开放";
+}
+$("adventureMap").addEventListener("click",e=>{
+ const b=e.target.closest("[data-map-topic]");
+ if(!b||b.disabled)return;
+ reviewMode=false;selectedTopic=b.dataset.mapTopic;index=0;render();
+ const card=document.querySelector(".question-card");
+ if(card)card.scrollIntoView({behavior:"smooth",block:"start"});
+});
 
 try{const saved=JSON.parse(localStorage.getItem("kk-math-progress-v2")||"{}");points=saved.points||0;done=saved.done||0;solved=new Set(saved.solved||[]);wrong=new Set(saved.wrong||[])}catch(e){}
 function items(){const base=reviewMode?[...wrong].map(k=>{const [t,l,i]=k.split("-");return {key:k,q:bank[t]?.[l]?.[Number(i)]}}).filter(x=>x.q):bank[term][level].map((q,i)=>({key:term+"-"+level+"-"+i,q}));return reviewMode||selectedTopic==="全部知识点"?base:base.filter(x=>(recordFor(x.q)?.knowledgePoint||"未分类")===selectedTopic)}
