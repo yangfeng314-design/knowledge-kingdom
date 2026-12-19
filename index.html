@@ -267,7 +267,7 @@ function renderTopics(){
   }).join("");
   const finished=w.topics.filter(t=>t.done).length;
   const pct=w.topics.length?Math.round(finished/w.topics.length*100):0;
-   return '<section class="map-world '+w.cls+'"><div class="world-head"><div><div class="world-title">'+w.title+'</div><div class="world-sub">'+w.sub+'</div></div><div class="world-art" aria-hidden="true">'+w.art+'</div></div><div class="world-landscape" style="--node-rows:'+Math.max(1,Math.ceil(w.topics.length/4))+'">'+worldScene(w.id)+'<span class="scene-caption">ADVENTURE WORLD</span><div class="world-nodes map-path-nodes">'+nodes+'</div></div><div class="map-progress"><span style="width:'+pct+'%"></span></div></section>';
+   return '<section class="map-world '+w.cls+'"><div class="world-head"><div><div class="world-title">'+w.title+'</div><div class="world-sub">'+w.sub+'</div></div><div class="world-art" aria-hidden="true">'+w.art+'</div></div><div class="world-landscape" style="--node-rows:'+Math.max(1,Math.ceil(w.topics.length/4))+';--node-rows-mobile:'+Math.max(1,Math.ceil(w.topics.length/2))+'">'+worldScene(w.id)+'<span class="scene-caption">ADVENTURE WORLD</span><div class="world-nodes map-path-nodes">'+nodes+'</div></div><div class="map-progress"><span style="width:'+pct+'%"></span></div></section>';
  }).join("");
  $("adventureMap").innerHTML='<div class="map-legend"><span><i></i> 已通关</span><span><i class="current-dot"></i> 当前关卡</span><span><i class="lock-dot"></i> 待解锁</span></div>'+worldHtml+'<p class="map-hint">🧭 按路线逐关探索：完成当前知识点全部题目后，下一站自动开放。已通关的关卡可以再次进入复习，星星积分不会重复发放。</p>';
  $("topicSummary").textContent=topics.length+"个冒险关卡 · "+doneCount+"/"+topics.length+"关已通关 · "+unlockedCount+"关已开放";
