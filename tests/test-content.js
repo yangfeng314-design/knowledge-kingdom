@@ -18,6 +18,14 @@ assert.match(html, /grade\+"年级"\+term/, 'selected grade and term must be ref
 assert.match(html, /data-topic="全部知识点"/, 'the topic panel must provide an all-topics entry');
 assert.match(appScript[1], /function renderTopics\(\)/, 'knowledge-point stage cards must be rendered from the current question bank');
 assert.match(appScript[1], /selectedTopic/, 'selected knowledge point must filter the active question list');
+assert.match(appScript[1], /const MAP_POSITION_KEY="kk-map-position-v1"/, 'map position must use a versioned local storage key');
+assert.match(appScript[1], /savedMap\.grade===grade&&savedMap\.term===term&&Number\(savedMap\.level\)===level&&savedMap\.topic/, 'map restore must only apply to the matching grade, term and level');
+assert.match(appScript[1], /function saveMapPosition\(topic=selectedTopic\)/, 'map position must be persisted when a checkpoint changes');
+assert.match(appScript[1], /saveMapPosition\(nextName\)/, 'successful stage travel must persist the next checkpoint');
+assert.match(appScript[1], /saveMapPosition\(\);renderAvatar\(\);renderTopics\(\)/, 'changing animal partner must update the map marker immediately and persist the choice');
+assert.match(appScript[1], /animals\.find\(a=>a\.id===avatarState\.animal\)\|\|animals\[0\]\)\.emoji/, 'the stage travel companion must use the same selected animal as the avatar');
+assert.ok(!appScript[1].includes('kk-selected-animal'), 'the stage must not read an obsolete animal-selection storage key');
+
 assert.match(appScript[1], /questionRecords=window\.KK_MATH_QUESTIONS/, 'topic labels must use explicit question metadata');
 assert.equal((appScript[1].match(/function items\(\)/g)||[]).length, 1, 'question-list function must be defined only once');
 assert.ok(appScript[1].includes('base.filter(x=>(recordFor(x.q)?.knowledgePoint||"未分类")===selectedTopic)'), 'selected knowledge point must filter questions after constructing the base list');
