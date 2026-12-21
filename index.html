@@ -180,6 +180,12 @@ body.stage-mode .levels{opacity:.55}
 .map-path-nodes .map-node:nth-child(8n+7){grid-column:2}
 .map-path-nodes .map-node:nth-child(8n+8){grid-column:1}
 .map-path-nodes .map-node.current{animation:checkpointPulse 1.8s ease-in-out infinite}
+.map-companion-runner{position:absolute;z-index:8;left:0;top:0;font-size:34px;line-height:1;pointer-events:none;filter:drop-shadow(0 5px 3px #173c4c66);animation:mapCompanionTravel 1.45s cubic-bezier(.2,.75,.25,1) both}
+.map-companion-runner:after{content:"✨";position:absolute;font-size:15px;left:-10px;top:15px;animation:mapTrail .35s ease-in-out infinite alternate}
+@keyframes mapCompanionTravel{0%{transform:translate(0,0) scale(.72) rotate(-12deg)}65%{transform:translate(var(--travel-x),calc(var(--travel-y) - 18px)) scale(1.12) rotate(8deg)}100%{transform:translate(var(--travel-x),var(--travel-y)) scale(1) rotate(0)}}
+@keyframes mapTrail{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.25)}}
+@media(prefers-reduced-motion:reduce){.map-companion-runner{animation:none;display:none}}
+
 .map-path-nodes .map-node.done:after{content:"✓";position:absolute;right:-5px;top:-7px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;background:#35b875;color:#fff;font-size:13px;font-weight:900;border:2px solid #fff}
 @keyframes checkpointPulse{0%,100%{box-shadow:0 0 0 3px #ffdc6a66,0 7px 16px #163d4d35}50%{box-shadow:0 0 0 7px #ffdc6a22,0 7px 20px #163d4d45}}
 @media(max-width:600px){
@@ -235,7 +241,7 @@ const $=id=>document.getElementById(id);
 let grade=2,term="上册",level=1,index=0,points=0,done=0,answered=false,reviewMode=false,selectedTopic="全部知识点",activeStage=false,traveling=false;
 const MAP_POSITION_KEY="kk-map-position-v1";
 try{const savedMap=JSON.parse(localStorage.getItem(MAP_POSITION_KEY)||"{}");if(savedMap.grade===grade&&savedMap.term===term&&Number(savedMap.level)===level&&savedMap.topic)selectedTopic=savedMap.topic;}catch(e){}
-function saveMapPosition(topic=selectedTopic){try{localStorage.setItem(MAP_POSITION_KEY,JSON.stringify({grade,term,level,topic,animal:avatarState.animal,updatedAt:Date.now()}))}catch(e){}}
+function saveMapPosition(topic=selectedTopic,fromTopic=null){try{localStorage.setItem(MAP_POSITION_KEY,JSON.stringify({grade,term,level,topic,fromTopic,animal:avatarState.animal,updatedAt:Date.now()}))}catch(e){}}
 
 let solved=new Set(),wrong=new Set();
 const animals=[{id:"panda",name:"熊猫探险家",emoji:"🐼",tag:"森林伙伴"},{id:"fox",name:"狐狸向导",emoji:"🦊",tag:"机灵伙伴"},{id:"lion",name:"狮子队长",emoji:"🦁",tag:"草原王者"},{id:"rabbit",name:"兔子飞侠",emoji:"🐰",tag:"敏捷伙伴"},{id:"dolphin",name:"海豚伙伴",emoji:"🐬",tag:"海洋伙伴"},{id:"tiger",name:"小老虎",emoji:"🐯",tag:"丛林勇士"},{id:"shark",name:"深海鲨鱼",emoji:"🦈",tag:"海洋霸主"},{id:"trex",name:"霸王龙",emoji:"🦖",tag:"远古巨兽"},{id:"bluewhale",name:"蓝鲸",emoji:"🐋",tag:"海洋巨人"},{id:"elephant",name:"巨象",emoji:"🐘",tag:"力量巨兽"},{id:"gorilla",name:"金刚猩猩",emoji:"🦍",tag:"丛林大力士"},{id:"eagle",name:"金鹰",emoji:"🦅",tag:"天空王者"},{id:"crocodile",name:"巨鳄",emoji:"🐊",tag:"沼泽猎手"},{id:"rhino",name:"犀牛",emoji:"🦏",tag:"冲锋巨兽"}];
@@ -301,6 +307,30 @@ function renderTopics(){
  }).join("");
  $("adventureMap").innerHTML='<div class="map-legend"><span><i></i> 已通关</span><span><i class="current-dot"></i> 当前关卡</span><span><i class="lock-dot"></i> 待解锁</span></div>'+worldHtml+'<p class="map-hint">🧭 按路线逐关探索：完成当前知识点全部题目后，下一站自动开放。已通关的关卡可以再次进入复习，星星积分不会重复发放。</p>';
  $("topicSummary").textContent=topics.length+"个冒险关卡 · "+doneCount+"/"+topics.length+"关已通关 · "+unlockedCount+"关已开放";
+  try{
+   const saved=JSON.parse(localStorage.getItem(MAP_POSITION_KEY)||"{}");
+   if(!activeStage&&saved.grade===grade&&saved.term===term&&Number(saved.level)===level&&saved.fromTopic&&saved.topic){
+    const target=$("adventureMap").querySelector('[data-map-topic="'+CSS.escape(saved.topic)+'"]');
+    const origin=$("adventureMap").querySelector('[data-map-topic="'+CSS.escape(saved.fromTopic)+'"]');
+    if(target&&origin){
+     const world=target.closest(".world-landscape"),fromWorld=origin.closest(".world-landscape");
+     if(world&&world===fromWorld){
+      const a=origin.getBoundingClientRect(),b=target.getBoundingClientRect(),w=world.getBoundingClientRect();
+      const runner=document.createElement("span");
+      runner.className="map-companion-runner";runner.setAttribute("aria-label","动物伙伴正在前往下一关");
+      runner.textContent=(animals.find(a=>a.id===avatarState.animal)||animals[0]).emoji;
+      runner.style.left=(a.left+a.width/2-w.left-17)+"px";
+      runner.style.top=(a.top+a.height/2-w.top-17)+"px";
+      runner.style.setProperty("--travel-x",(b.left+b.width/2-a.left-a.width/2)+"px");
+      runner.style.setProperty("--travel-y",(b.top+b.height/2-a.top-a.height/2)+"px");
+      world.appendChild(runner);
+      runner.addEventListener("animationend",()=>runner.remove(),{once:true});
+     }else{target.classList.add("map-arrival");setTimeout(()=>target.classList.remove("map-arrival"),1400)}
+    }
+    saved.fromTopic=null;localStorage.setItem(MAP_POSITION_KEY,JSON.stringify(saved));
+   }
+  }catch(e){}
+
 }
 $("adventureMap").addEventListener("click",e=>{
  const b=e.target.closest("[data-map-topic]");
@@ -318,7 +348,7 @@ function render(){document.body.classList.toggle("stage-mode",activeStage);$("st
 function choose(i){if(answered)return;const list=items(),item=list[index],q=item.q,bs=[...$("answers").children];if(i===q.c){answered=true;const firstSolve=!solved.has(item.key);if(firstSolve){solved.add(item.key);points+=q.p;done++;$("points").textContent=points;$("done").textContent=done}wrong.delete(item.key);if(reviewMode)index=-1;bs[i].classList.add("correct");bs.forEach(b=>b.disabled=true);$("feedback").textContent=firstSolve?"🎉 太棒了！获得 "+q.p+" 积分。"+q.e:"🎉 复习正确！这道题此前已获得积分，本次不重复计分。"+q.e;$("feedback").className="feedback show";$("next").disabled=false;$("hint").disabled=true;if(activeStage&&index===items().length-1)$("next").textContent="🏆 通关，前往下一关 →";if(activeStage){$("activeStageProgress").textContent="本关 "+items().filter(x=>solved.has(x.key)).length+" / "+items().length+" 题已完成";}save();updateProgress()}else{wrong.add(item.key);bs[i].classList.add("wrong");bs[i].disabled=true;$("feedback").textContent="再想一想哦！这次不扣分。可以点击“给我提示”，想好后再选一次。";$("feedback").className="feedback show";save();updateProgress()}}
 $("hint").onclick=()=>{$("feedback").textContent="💡 提示："+items()[index].q.h;$("feedback").className="feedback show"};
 $("explain").onclick=()=>{$("feedback").textContent="📖 解析："+items()[index].q.e;$("feedback").className="feedback show"};
-function travelToNextStage(){const names=[...new Set(bank[term][level].map(q=>recordFor(q)?.knowledgePoint||"未分类"))],at=names.indexOf(selectedTopic),nextName=names[at+1],track=$("travelTrack");if(!nextName){track.className="travel-track victory";$("travelBuddy").textContent="🥳";$("travelBuddy").style.left="43%";$("travelBuddy").style.animation="";$("travelBuddy").style.transform="translateY(-50%)";$("travelBuddy").style.fontSize="42px";$("travelDestination").textContent="🎁";$("activeStageProgress").textContent="👑 王者达成！本难度所有关卡全部通关，宝箱已开启！可以返回地图挑战其他区域或切换难度。";$("feedback").textContent="🎉 太厉害了！你已经点亮本难度全部知识点关卡！";$("feedback").className="feedback show";$("next").textContent="返回关卡地图";$("next").disabled=false;return;}traveling=true;const kind=/图形|几何|方格|周长|面积|分类|旋转|空间/.test(nextName)?"swimming":/规律|推理|逻辑|方向|路线|路径|数列|枚举|计数/.test(nextName)?"flying":"running";$("travelBuddy").textContent=(animals.find(a=>a.id===avatarState.animal)||animals[0]).emoji;$("travelBuddy").style.left="14%";$("travelBuddy").style.fontSize="34px";$("travelBuddy").style.transform="translateY(-50%)";$("travelBuddy").style.animation="";$("travelDestination").textContent="🎁";track.className="travel-track "+kind;$("activeStageProgress").textContent="🎉 闯关成功！伙伴正在前往："+nextName;$("next").disabled=true;setTimeout(()=>{selectedTopic=nextName;saveMapPosition(nextName);index=0;traveling=false;track.className="travel-track";$("travelBuddy").style.left="14%";$("travelBuddy").style.fontSize="34px";$("travelBuddy").style.transform="translateY(-50%)";$("travelBuddy").style.animation="";$("travelDestination").textContent="✨";render();$("question").scrollIntoView({behavior:"smooth",block:"center"});},1450);}
+function travelToNextStage(){const names=[...new Set(bank[term][level].map(q=>recordFor(q)?.knowledgePoint||"未分类"))],at=names.indexOf(selectedTopic),nextName=names[at+1],track=$("travelTrack");if(!nextName){track.className="travel-track victory";$("travelBuddy").textContent="🥳";$("travelBuddy").style.left="43%";$("travelBuddy").style.animation="";$("travelBuddy").style.transform="translateY(-50%)";$("travelBuddy").style.fontSize="42px";$("travelDestination").textContent="🎁";$("activeStageProgress").textContent="👑 王者达成！本难度所有关卡全部通关，宝箱已开启！可以返回地图挑战其他区域或切换难度。";$("feedback").textContent="🎉 太厉害了！你已经点亮本难度全部知识点关卡！";$("feedback").className="feedback show";$("next").textContent="返回关卡地图";$("next").disabled=false;return;}traveling=true;const kind=/图形|几何|方格|周长|面积|分类|旋转|空间/.test(nextName)?"swimming":/规律|推理|逻辑|方向|路线|路径|数列|枚举|计数/.test(nextName)?"flying":"running";$("travelBuddy").textContent=(animals.find(a=>a.id===avatarState.animal)||animals[0]).emoji;$("travelBuddy").style.left="14%";$("travelBuddy").style.fontSize="34px";$("travelBuddy").style.transform="translateY(-50%)";$("travelBuddy").style.animation="";$("travelDestination").textContent="🎁";track.className="travel-track "+kind;$("activeStageProgress").textContent="🎉 闯关成功！伙伴正在前往："+nextName;$("next").disabled=true;setTimeout(()=>{saveMapPosition(nextName,selectedTopic);selectedTopic=nextName;index=0;traveling=false;track.className="travel-track";$("travelBuddy").style.left="14%";$("travelBuddy").style.fontSize="34px";$("travelBuddy").style.transform="translateY(-50%)";$("travelBuddy").style.animation="";$("travelDestination").textContent="✨";render();$("question").scrollIntoView({behavior:"smooth",block:"center"});},1450);}
 $("next").onclick=()=>{if(activeStage&&index>=items().length-1){if($("next").textContent.includes("返回")){activeStage=false;selectedTopic="全部知识点";$("next").textContent="下一题 →";render();return;}travelToNextStage();return;}index++;if(index>=items().length){$("feedback").textContent="🏆 本组题目已完成！可以切换难度继续挑战。";$("feedback").className="feedback show";$("next").disabled=true;return}render()};
 $("backToMap").onclick=()=>{activeStage=false;traveling=false;selectedTopic="全部知识点";index=0;$("next").textContent="下一题 →";render();$("topicPanel").scrollIntoView({behavior:"smooth",block:"start"});};
 function updateProgress(){const list=items(),complete=list.filter(x=>solved.has(x.key)).length;$("progressText").textContent=complete+" / "+list.length+" 题";$("progressBar").style.width=(list.length?complete/list.length*100:100)+"%";$("wrongCount").textContent=wrong.size;$("points").textContent=points;$("done").textContent=done}
