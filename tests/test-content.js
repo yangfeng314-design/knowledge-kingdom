@@ -24,6 +24,13 @@ assert.match(appScript[1], /function saveMapPosition\(topic=selectedTopic\)/, 'm
 assert.match(appScript[1], /saveMapPosition\(nextName\)/, 'successful stage travel must persist the next checkpoint');
 assert.match(appScript[1], /saveMapPosition\(\);renderAvatar\(\);renderTopics\(\)/, 'changing animal partner must update the map marker immediately and persist the choice');
 assert.match(appScript[1], /animals\.find\(a=>a\.id===avatarState\.animal\)\|\|animals\[0\]\)\.emoji/, 'the stage travel companion must use the same selected animal as the avatar');
+assert.match(appScript[1], /function saveMapPosition\(topic=selectedTopic,fromTopic=null\)/, 'map checkpoint persistence must retain the previous checkpoint for route animation');
+assert.match(appScript[1], /saveMapPosition\(nextName,selectedTopic\);selectedTopic=nextName/, 'stage completion must store the origin before advancing the map checkpoint');
+assert.match(appScript[1], /className="map-companion-runner"/, 'map must render a dedicated moving companion sprite');
+assert.match(appScript[1], /getBoundingClientRect\(\)/, 'map companion animation must use measured origin and destination node positions');
+assert.match(appScript[1], /saved\.fromTopic=null;localStorage\.setItem\(MAP_POSITION_KEY,JSON\.stringify\(saved\)\)/, 'map route animation must be consumed once rather than replaying on every render');
+assert.match(html, /@keyframes mapCompanionTravel/, 'map companion route animation styles must be present');
+
 assert.ok(!appScript[1].includes('kk-selected-animal'), 'the stage must not read an obsolete animal-selection storage key');
 
 assert.match(appScript[1], /questionRecords=window\.KK_MATH_QUESTIONS/, 'topic labels must use explicit question metadata');
