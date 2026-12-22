@@ -182,6 +182,8 @@ body.stage-mode .levels{opacity:.55}
 .map-path-nodes .map-node.current{animation:checkpointPulse 1.8s ease-in-out infinite}
 .map-companion-runner{position:absolute;z-index:8;left:0;top:0;font-size:34px;line-height:1;pointer-events:none;filter:drop-shadow(0 5px 3px #173c4c66);animation:mapCompanionTravel 1.45s cubic-bezier(.2,.75,.25,1) both}
 .map-companion-runner:after{content:"✨";position:absolute;font-size:15px;left:-10px;top:15px;animation:mapTrail .35s ease-in-out infinite alternate}
+.map-node.map-arrival{animation:mapArrival .7s ease-out 2;outline:4px solid #ffe16b;outline-offset:5px;box-shadow:0 0 0 9px #ffe16b55,0 8px 22px #163d4d44}
+@keyframes mapArrival{0%,100%{transform:scale(1)}45%{transform:scale(1.16) rotate(-3deg);filter:brightness(1.16)}}
 @keyframes mapCompanionTravel{0%{transform:translate(0,0) scale(.72) rotate(-12deg)}65%{transform:translate(var(--travel-x),calc(var(--travel-y) - 18px)) scale(1.12) rotate(8deg)}100%{transform:translate(var(--travel-x),var(--travel-y)) scale(1) rotate(0)}}
 @keyframes mapTrail{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.25)}}
 @media(prefers-reduced-motion:reduce){.map-companion-runner{animation:none;display:none}}
