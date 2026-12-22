@@ -20,8 +20,8 @@ assert.match(appScript[1], /function renderTopics\(\)/, 'knowledge-point stage c
 assert.match(appScript[1], /selectedTopic/, 'selected knowledge point must filter the active question list');
 assert.match(appScript[1], /const MAP_POSITION_KEY="kk-map-position-v1"/, 'map position must use a versioned local storage key');
 assert.match(appScript[1], /savedMap\.grade===grade&&savedMap\.term===term&&Number\(savedMap\.level\)===level&&savedMap\.topic/, 'map restore must only apply to the matching grade, term and level');
-assert.match(appScript[1], /function saveMapPosition\(topic=selectedTopic\)/, 'map position must be persisted when a checkpoint changes');
-assert.match(appScript[1], /saveMapPosition\(nextName\)/, 'successful stage travel must persist the next checkpoint');
+assert.match(appScript[1], /function saveMapPosition\(topic=selectedTopic,fromTopic=null\)/, 'map position must retain the previous checkpoint for route animation');
+assert.match(appScript[1], /saveMapPosition\(nextName,selectedTopic\)/, 'successful stage travel must persist the next checkpoint and its origin');
 assert.match(appScript[1], /saveMapPosition\(\);renderAvatar\(\);renderTopics\(\)/, 'changing animal partner must update the map marker immediately and persist the choice');
 assert.match(appScript[1], /animals\.find\(a=>a\.id===avatarState\.animal\)\|\|animals\[0\]\)\.emoji/, 'the stage travel companion must use the same selected animal as the avatar');
 assert.match(appScript[1], /function saveMapPosition\(topic=selectedTopic,fromTopic=null\)/, 'map checkpoint persistence must retain the previous checkpoint for route animation');
