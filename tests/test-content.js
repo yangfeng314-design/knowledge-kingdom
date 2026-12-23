@@ -39,7 +39,7 @@ assert.ok(appScript[1].includes('base.filter(x=>(recordFor(x.q)?.knowledgePoint|
 assert.match(html, /id="visualArea"/, 'geometry questions must have a dedicated visual area');
 assert.ok(html.includes('<script src="data/math-grade2-interactions.js"></script>'), 'interactive geometry controls must be loaded before the application');
 assert.ok(appScript[1].includes('KK_INTERACTION_MARKUP(q)'), 'question rendering must append interaction controls when metadata requests them');
-assert.ok(appScript[1].includes('KK_BIND_INTERACTION(q,visual)'), 'question rendering must bind interactive controls');
+assert.ok(appScript[1].includes('KK_BIND_INTERACTION(q,visual,()=>{visual.dataset.explorationComplete="true"'), 'question rendering must bind interactive controls and completion feedback');
 assert.ok(appScript[1].includes('KK_BIND_INTERACTION(q,visual,()=>{visual.dataset.explorationComplete="true"'), "interaction completion must update the active stage");
 assert.match(fs.readFileSync("data/math-grade2-interactions.js","utf8"), /function bind\(q,root,onComplete\)/, "interaction module must report completion to the stage");
 assert.match(fs.readFileSync("data/math-grade2-interactions.js","utf8"), /picked.size===4&&whole/, "grid exploration must complete after all four cells and the whole square are marked");
