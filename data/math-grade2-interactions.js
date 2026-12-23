@@ -7,16 +7,17 @@
     if(q.interactionType==="rotate-arrow") return '<div class="kk-interaction" style="margin-top:12px;padding:12px;border:1px solid #dcd8ff;border-radius:14px;background:#fff;text-align:center"><strong>动手探索：旋转箭头</strong><p style="margin:6px 0;color:#69718b;font-size:12px">点击按钮，让箭头顺时针旋转四分之一圈。</p><div data-rotate-display aria-live="polite" style="font-size:54px">↑</div><p data-rotate-label>当前方向：上</p><button type="button" data-rotate>顺时针旋转 90° ↻</button><button type="button" data-rotate-reset>复位</button></div>';
     return "";
   }
-  function bind(q,root){
+  function bind(q,root,onComplete){
+    let completed=false;const complete=()=>{if(completed)return;completed=true;if(typeof onComplete==="function")onComplete();};
     if(q.interactionType==="grid-count"){
       const picked=new Set();let whole=false;const status=root.querySelector("[data-interaction-status]");
-      const update=()=>{status.textContent="已标记 "+picked.size+" 个小方格和 "+(whole?1:0)+" 个大图形";};
+      const update=()=>{status.textContent="已标记 "+picked.size+" 个小方格和 "+(whole?1:0)+" 个大图形";if(picked.size===4&&whole){status.textContent+=" · 探索完成！";complete();}};
       root.querySelectorAll("[data-cell]").forEach(button=>button.addEventListener("click",()=>{const n=button.getAttribute("data-cell");if(picked.has(n)){picked.delete(n);button.setAttribute("aria-pressed","false");button.textContent="□";}else{picked.add(n);button.setAttribute("aria-pressed","true");button.textContent="✓";}update();}));
       root.querySelector("[data-whole]").addEventListener("click",()=>{whole=!whole;update();});
     }
     if(q.id==="G2-MATH-U-L3-C002"){
       let route="";const found=new Set();const current=root.querySelector("[data-path-current]"),count=root.querySelector("[data-path-count]");
-      const paint=()=>{current.textContent="当前路线："+(route||"尚未开始")+"（"+route.length+" / 4步）";count.textContent="已发现 "+found.size+" / 6 种不同路线";};
+      const paint=()=>{current.textContent="当前路线："+(route||"尚未开始")+"（"+route.length+" / 4步）";count.textContent="已发现 "+found.size+" / 6 种不同路线";if(found.size===6){current.textContent+=" · 探索完成！";complete();}};
       root.querySelectorAll("[data-path-step]").forEach(button=>button.addEventListener("click",()=>{if(route.length>=4)return;const next=route+button.getAttribute("data-path-step");if([...next].filter(x=>x==="R").length>2||[...next].filter(x=>x==="U").length>2){current.textContent="这一步会超出目标方格，请重试。";return;}route=next;if(route.length===4){if(route.split("R").length-1===2&&route.split("U").length-1===2)found.add(route);else{route="";}}paint();}));
       root.querySelector("[data-path-reset]").addEventListener("click",()=>{route="";paint();});
       root.querySelector("[data-path-clear]").addEventListener("click",()=>{route="";found.clear();paint();});paint();
@@ -24,7 +25,7 @@
     if(q.interactionType==="shape-arrange"){
       const pieces=[...root.querySelectorAll("[data-piece]")],slots=[...root.querySelectorAll("[data-slot]")];
       const placed=[null,null,null];let selected=null;const status=root.querySelector("[data-puzzle-status]");
-      const paint=()=>{slots.forEach((slot,i)=>{slot.textContent=placed[i]===null?"＋":String(placed[i]+1);});const count=placed.filter(x=>x!==null).length;status.textContent=count===3?"🎉 拼好了！三个相同的小正方形已经组成L形。":"已放入 "+count+" / 3 块";};
+      const paint=()=>{slots.forEach((slot,i)=>{slot.textContent=placed[i]===null?"＋":String(placed[i]+1);});const count=placed.filter(x=>x!==null).length;status.textContent=count===3?"🎉 拼好了！三个相同的小正方形已经组成L形。":"已放入 "+count+" / 3 块";if(count===3)complete();};
       const selectPiece=id=>{selected=id;status.textContent="已选中第 "+(id+1)+" 块，请选择目标位置。";};
       const place=(slotIndex,pieceIndex)=>{if(pieceIndex===null)return;const old=placed.indexOf(pieceIndex);if(old>=0)placed[old]=null;placed[slotIndex]=pieceIndex;selected=null;paint();};
       pieces.forEach(piece=>{const id=Number(piece.getAttribute("data-piece"));piece.addEventListener("click",()=>selectPiece(id));piece.addEventListener("pointerdown",()=>selectPiece(id));});
@@ -33,7 +34,7 @@
       root.querySelector("[data-puzzle-reset]").addEventListener("click",()=>{placed.fill(null);selected=null;paint();});paint();
     }
     if(q.interactionType==="rotate-arrow"){
-      const arrows=["↑","→","↓","←"],names=["上","右","下","左"];let direction=0;const display=root.querySelector("[data-rotate-display]"),label=root.querySelector("[data-rotate-label]");const update=()=>{display.textContent=arrows[direction];label.textContent="当前方向："+names[direction];};root.querySelector("[data-rotate]").addEventListener("click",()=>{direction=(direction+1)%4;update();});root.querySelector("[data-rotate-reset]").addEventListener("click",()=>{direction=0;update();});
+      const arrows=["↑","→","↓","←"],names=["上","右","下","左"];let direction=0;const display=root.querySelector("[data-rotate-display]"),label=root.querySelector("[data-rotate-label]");const update=()=>{display.textContent=arrows[direction];label.textContent="当前方向："+names[direction];};root.querySelector("[data-rotate]").addEventListener("click",()=>{direction=(direction+1)%4;update();if(direction===1){label.textContent+=" · 探索完成！";complete();}});root.querySelector("[data-rotate-reset]").addEventListener("click",()=>{direction=0;update();});
     }
   }
   window.KK_INTERACTION_MARKUP=markup;window.KK_BIND_INTERACTION=bind;
