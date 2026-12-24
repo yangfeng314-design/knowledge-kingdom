@@ -67,6 +67,8 @@ const foundationScript = fs.readFileSync('data/math-grade2-upper-foundation.js',
 vm.runInNewContext(foundationScript, sandbox);
 const multiplicationScript = fs.readFileSync('data/math-grade2-upper-multiplication.js', 'utf8');
 vm.runInNewContext(multiplicationScript, sandbox);
+const multiplicationPracticeScript = fs.readFileSync('data/math-grade2-upper-multiplication-practice.js', 'utf8');
+vm.runInNewContext(multiplicationPracticeScript, sandbox);
 const directionsScript = fs.readFileSync('data/math-grade2-upper-directions.js', 'utf8');
 vm.runInNewContext(directionsScript, sandbox);
 const classificationScript = fs.readFileSync('data/math-grade2-upper-classification.js', 'utf8');
@@ -77,7 +79,7 @@ const bank = sandbox.window.KK_MATH_BANK;
 const records = sandbox.window.KK_MATH_QUESTIONS;
 
 assert.deepEqual(Object.keys(bank).sort(), ['上册', '下册']);
-assert.equal(records.length, 161, 'expected 161 prototype and supplemental question metadata records');
+assert.equal(records.length, 177, 'expected 177 prototype and supplemental question metadata records');
 let total = 0;
 const seenQuestions = new Set();
 const expectedPoints = { '1': 10, '2': 15, '3': 25, '4': 40 };
@@ -102,17 +104,23 @@ for (const term of ['上册', '下册']) {
     }
   }
 }
-assert.equal(total, 161, 'expected 161 questions in the current prototype bank');
+assert.equal(total, 177, 'expected 177 questions in the current prototype bank');
 assert.equal(bank['上册']['1'].length + bank['上册']['2'].length + bank['上册']['3'].length + bank['上册']['4'].length, 139, 'upper-term demo bank count must remain accurate');
-assert.match(readme, /161道.*上册139道、下册22道/, 'README demo-bank counts must match the validated question bank');
+assert.match(readme, /177道.*上册155道、下册22道/, 'README demo-bank counts must match the validated question bank');
 assert.match(readme, /第一阶段优先交付二年级数学上册/, 'README must reflect the upper-term-first delivery scope');
-const expectedDistribution = { '上册': { '1': 35, '2': 35, '3': 35, '4': 34 }, '下册': { '1': 4, '2': 4, '3': 7, '4': 7 } };
+const expectedDistribution = { '上册': { '1': 43, '2': 43, '3': 35, '4': 34 }, '下册': { '1': 4, '2': 4, '3': 7, '4': 7 } };
 for (const term of ['上册', '下册']) {
   for (const level of ['1', '2', '3', '4']) {
     assert.equal(bank[term][level].length, expectedDistribution[term][level], term + ' level ' + level + ' question count mismatch');
   }
 }
 assert.equal(records.length, total, 'metadata count must match the question bank');
+assert.equal(sandbox.window.KK_MATH_UPPER_MULTIPLICATION_PRACTICE_QUESTIONS.length, 16, 'expected sixteen new upper-term multiplication practice questions');
+assert.equal(sandbox.window.KK_MATH_UPPER_MULTIPLICATION_PRACTICE_QUESTIONS.filter(q => q.level === 1).length, 8, 'multiplication practice must contain eight level-1 questions');
+assert.equal(sandbox.window.KK_MATH_UPPER_MULTIPLICATION_PRACTICE_QUESTIONS.filter(q => q.level === 2).length, 8, 'multiplication practice must contain eight level-2 questions');
+const multiplicationPracticeAnswers = ['20个','18','35名','16','27颗','32','30块','21','19支','31颗','7','27盆','28把','36','28名','22块'];
+assert.deepEqual(sandbox.window.KK_MATH_UPPER_MULTIPLICATION_PRACTICE_QUESTIONS.map(q => q.a[q.c]), multiplicationPracticeAnswers, 'multiplication practice answer keys must match the manually reviewed expected answers');
+assert.ok(html.includes('<script src="data/math-grade2-upper-multiplication-practice.js"></script>'), 'page must load the upper-term multiplication practice module');
 assert.equal(sandbox.window.KK_MATH_UPPER_FOUNDATION_QUESTIONS.length, 24, 'expected 24 new upper-term foundation and skill-building questions');
 assert.equal(sandbox.window.KK_MATH_UPPER_FOUNDATION_QUESTIONS.filter(q => q.level === 1).length, 12, 'foundation batch must contain twelve level-1 questions');
 assert.equal(sandbox.window.KK_MATH_UPPER_FOUNDATION_QUESTIONS.filter(q => q.level === 2).length, 12, 'foundation batch must contain twelve level-2 questions');
