@@ -119,7 +119,7 @@ assert.equal(sandbox.window.KK_MATH_UPPER_MULTIPLICATION_PRACTICE_QUESTIONS.leng
 assert.equal(sandbox.window.KK_MATH_UPPER_MULTIPLICATION_PRACTICE_QUESTIONS.filter(q => q.level === 1).length, 8, 'multiplication practice must contain eight level-1 questions');
 assert.equal(sandbox.window.KK_MATH_UPPER_MULTIPLICATION_PRACTICE_QUESTIONS.filter(q => q.level === 2).length, 8, 'multiplication practice must contain eight level-2 questions');
 const multiplicationPracticeAnswers = ['20个','18','35名','16','27颗','32','30块','21','19支','31颗','7','27盆','28把','6×6','28名','22块'];
-assert.deepEqual(sandbox.window.KK_MATH_UPPER_MULTIPLICATION_PRACTICE_QUESTIONS.map(q => q.a[q.c]), multiplicationPracticeAnswers, 'multiplication practice answer keys must match the manually reviewed expected answers');
+assert.equal(JSON.stringify(sandbox.window.KK_MATH_UPPER_MULTIPLICATION_PRACTICE_QUESTIONS.map(q => q.a[q.c])), JSON.stringify(multiplicationPracticeAnswers), 'multiplication practice answer keys must match the manually reviewed expected answers');
 assert.ok(html.includes('<script src="data/math-grade2-upper-multiplication-practice.js"></script>'), 'page must load the upper-term multiplication practice module');
 assert.equal(sandbox.window.KK_MATH_UPPER_FOUNDATION_QUESTIONS.length, 24, 'expected 24 new upper-term foundation and skill-building questions');
 assert.equal(sandbox.window.KK_MATH_UPPER_FOUNDATION_QUESTIONS.filter(q => q.level === 1).length, 12, 'foundation batch must contain twelve level-1 questions');
