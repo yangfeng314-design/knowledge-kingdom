@@ -105,7 +105,7 @@ for (const term of ['上册', '下册']) {
   }
 }
 assert.equal(total, 177, 'expected 177 questions in the current prototype bank');
-assert.equal(bank['上册']['1'].length + bank['上册']['2'].length + bank['上册']['3'].length + bank['上册']['4'].length, 139, 'upper-term demo bank count must remain accurate');
+assert.equal(bank['上册']['1'].length + bank['上册']['2'].length + bank['上册']['3'].length + bank['上册']['4'].length, 155, 'upper-term demo bank count must remain accurate');
 assert.match(readme, /177道.*上册155道、下册22道/, 'README demo-bank counts must match the validated question bank');
 assert.match(readme, /第一阶段优先交付二年级数学上册/, 'README must reflect the upper-term-first delivery scope');
 const expectedDistribution = { '上册': { '1': 43, '2': 43, '3': 35, '4': 34 }, '下册': { '1': 4, '2': 4, '3': 7, '4': 7 } };
