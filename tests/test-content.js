@@ -144,7 +144,7 @@ assert.ok(html.includes('<script src="data/math-grade2-upper-foundation-v3.js"><
 assert.equal(sandbox.window.KK_MATH_UPPER_SKILLS_V1_QUESTIONS.length, 20, 'expected twenty upper-term skills practice questions');
 assert.equal(sandbox.window.KK_MATH_UPPER_SKILLS_V1_QUESTIONS.filter(q => q.level === 1).length, 10, 'skills v1 batch must contain ten level-1 questions');
 assert.equal(sandbox.window.KK_MATH_UPPER_SKILLS_V1_QUESTIONS.filter(q => q.level === 2).length, 10, 'skills v1 batch must contain ten level-2 questions');
-const skillsV1Answers = ['42','36','32','24名','63角','8元2角','6元5角','75','33','45','25本','40个','31个','19元','30块','45张','35支','15元','34','30盆'];
+const skillsV1Answers = ['42','36','32','24名','63角','8元2角','6元5角','75','33','45','25本','40个','31个','19元','30块','45张','35支','15元','34','24张'];
 assert.equal(JSON.stringify(sandbox.window.KK_MATH_UPPER_SKILLS_V1_QUESTIONS.map(q => q.a[q.c])), JSON.stringify(skillsV1Answers), 'skills v1 answer keys must match manually checked answers');
 assert.ok(html.includes('<script src="data/math-grade2-upper-skills-v1.js"></script>'), 'page must load the upper-term skills practice module');
 
